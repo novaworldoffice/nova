@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نوا | فروشگاه دیجیتال و گجت</title>
+<meta name="description" content="فروشگاه دیجیتال و گجت نوا — موبایل، هدفون، قطعات کامپیوتر، لوازم گیمینگ و اکسسوری دیجیتال (نسخه نمایشی)">
+<style>
+:root{--accent:#0066ff;--bg:#f5f7fb;--surface:#fff;--surface2:#eef2f8;--text:#0f172a;--muted:#5b6b82;--border:#dbe3ee;--good:#0a7d4f;--bad:#c0392b;--radius:16px;--shadow:0 10px 30px rgba(15,23,42,.10)}
+[data-theme="dark"]{--bg:#0b1220;--surface:#131c2e;--surface2:#1a2740;--text:#e8eef8;--muted:#9db0c9;--border:#27395a;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.announce{background:var(--accent);color:#fff;text-align:center;padding:8px 12px;font-size:.92rem}
+header.top{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border)}
+.toprow{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.5rem;color:var(--text);text-decoration:none}
+.logo small{display:block;font-size:.72rem;font-weight:400;color:var(--muted)}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.main a{color:var(--text);text-decoration:none;padding:6px 10px;border-radius:10px;font-size:.95rem}
+nav.main a:hover{background:var(--surface2)}
+.iconbtn{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:7px 12px;cursor:pointer;position:relative}
+.iconbtn .n{position:absolute;top:-7px;inset-inline-end:-7px;background:var(--accent);color:#fff;border-radius:99px;font-size:.7rem;padding:0 6px;line-height:1.5}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn.small{padding:6px 12px;font-size:.9rem}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border-radius:24px;padding:42px 30px;margin:22px 0}
+.hero h1{margin:0 0 10px;font-size:clamp(1.7rem,4.5vw,2.7rem);line-height:1.35}
+.hero p{max-width:720px;margin:0 0 20px;opacity:.95}
+.hero .btn{background:#fff;color:#123}.hero .btn.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.countdown{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px;font-weight:700}
+.countdown .box{background:rgba(255,255,255,.18);border-radius:12px;padding:6px 14px;min-width:64px;text-align:center}
+.countdown .box b{display:block;font-size:1.3rem;line-height:1.2}
+section{margin:34px 0}h2.sec{font-size:1.45rem;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.02rem;line-height:1.6}
+.art{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--surface2),color-mix(in srgb,var(--accent) 22%,var(--surface2)))}
+.art svg{width:92px;height:92px}
+.badge{align-self:flex-start;background:var(--accent);color:#fff;border-radius:99px;padding:1px 10px;font-size:.78rem}
+.cat{color:var(--muted);font-size:.85rem}.desc{color:var(--muted);font-size:.9rem;margin:0;flex:1}
+.price{font-weight:900;font-size:1.1rem}.old{color:var(--muted);text-decoration:line-through;font-size:.9rem;margin-inline-start:8px;font-weight:400}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input[type=search]{flex:1;min-width:180px}
+input,select,textarea{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:5px 14px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer .sheet{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);background:var(--surface);overflow:auto;padding:20px}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding:18px}
+.modal.open{display:flex}.modal .shade{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.modal .box{position:relative;background:var(--surface);border-radius:20px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.x{float:inline-end;background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;cursor:pointer}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:start;vertical-align:top}
+form .f{margin-bottom:12px}label{display:block;font-weight:700;margin-bottom:4px}
+form input,form textarea,form select{width:100%}
+.msg{border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--surface2)}
+.msg.ok{background:color-mix(in srgb,var(--good) 16%,var(--surface))}.msg.err{background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.stars{color:#f59e0b;letter-spacing:2px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+.pollbar{height:12px;background:var(--surface2);border-radius:99px;overflow:hidden}.pollbar i{display:block;height:100%;background:var(--accent)}
+.chatfab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:55;background:var(--accent);color:#fff;border:0;border-radius:99px;padding:13px 20px;cursor:pointer;font-weight:800;box-shadow:var(--shadow)}
+.chatbox{position:fixed;bottom:78px;inset-inline-end:18px;z-index:56;width:min(380px,94vw);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);display:none;flex-direction:column;max-height:70vh}
+.chatbox.open{display:flex}
+.chatlog{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bubble{background:var(--surface2);border-radius:14px;padding:8px 12px;max-width:88%}
+.bubble.me{align-self:flex-end;background:var(--accent);color:#fff}
+.chatform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}.chatform input{flex:1;min-width:0}
+footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:28px 0;color:var(--muted)}
+.footgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.score{font-size:2rem;font-weight:900;color:var(--accent)}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);cursor:pointer}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.proscons{grid-template-columns:1fr}}
+.skip{position:absolute;inset-inline-start:-9999px}.skip:focus{inset-inline-start:10px;top:10px;background:var(--surface);padding:8px;z-index:99}
+@media(max-width:720px){nav.main{order:3;width:100%}.hero{padding:28px 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop" id="skiplink">رفتن به فروشگاه</a>
+<div class="announce" id="announce"></div>
+<header class="top"><div class="wrap toprow">
+<a class="logo" href="#home" aria-label="Nova">
+<svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#0066ff"/><path d="M14 34V14l20 20V14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4" fill="#ffd166"/></svg>
+<span><span id="shopname">نوا</span><small id="tagline"></small></span></a>
+<nav class="main" id="mainnav" aria-label="main"></nav>
+<button class="iconbtn" id="themebtn" type="button" aria-label="theme">🌙</button>
+<button class="iconbtn" id="langbtn" type="button">EN</button>
+<button class="iconbtn" id="accountbtn" type="button" aria-label="account">👤</button>
+<button class="iconbtn" id="cartbtn" type="button" aria-label="cart">🛒<span class="n" id="cartcount">0</span></button>
+</div></header>
+<main class="wrap" id="home">
+<div class="hero">
+<h1 id="herotitle"></h1><p id="herosub"></p>
+<div class="row"><a class="btn" href="#shop" id="heroshop"></a><a class="btn ghost" href="#quiz" id="heroquiz"></a></div>
+<div class="countdown" id="countdown"></div>
+</div>
+<section id="featured"><h2 class="sec" data-i="featured"></h2><p class="sub" data-i="featuredSub"></p><div class="grid" id="featuredgrid"></div></section>
+<section id="shop"><h2 class="sec" data-i="shop"></h2><p class="sub" data-i="shopSub"></p>
+<div class="toolbar">
+<input type="search" id="search" aria-label="search">
+<select id="sort" aria-label="sort"></select>
+<button class="btn ghost" id="comparebtn" type="button"></button>
+<button class="btn ghost" id="favbtn" type="button"></button>
+</div>
+<div class="chips" id="catchips"></div>
+<div class="grid" id="shopgrid"></div>
+<p class="sub" id="noresult" hidden></p>
+</section>
+<section id="quiz"><h2 class="sec" data-i="quiz"></h2><p class="sub" data-i="quizSub"></p><div class="panel" id="quizbox"></div></section>
+<section id="poll"><h2 class="sec" data-i="poll"></h2><p class="sub" data-i="pollSub"></p><div class="panel" id="pollbox"></div></section>
+<section id="blog"><h2 class="sec" data-i="blog"></h2><p class="sub" data-i="blogSub"></p><div class="grid" id="bloggrid"></div></section>
+<section id="reviews"><h2 class="sec" data-i="reviews"></h2><p class="sub" data-i="reviewsSub"></p><div class="grid" id="reviewgrid"></div></section>
+<section id="faq"><h2 class="sec" data-i="faq"></h2><div id="faqbox"></div></section>
+<section id="track"><h2 class="sec" data-i="track"></h2><div class="panel">
+<form id="trackform"><div class="f"><label for="trackcode" data-i="orderCode"></label><input id="trackcode" required placeholder="NOVA-123456"></div>
+<button class="btn" type="submit" data-i="trackBtn"></button><div id="trackresult"></div></form></div></section>
+<section id="order-site"><h2 class="sec" data-i="orderSite"></h2><p class="sub" data-i="orderSiteSub"></p><div class="panel">
+<form id="leadform">
+<div class="f"><label for="leadname" data-i="yourName"></label><input id="leadname" required></div>
+<div class="f"><label for="leadcontact" data-i="contactWay"></label><input id="leadcontact" required></div>
+<div class="f"><label for="leadtype" data-i="siteType"></label><select id="leadtype"></select></div>
+<div class="f"><label for="leadmsg" data-i="explain"></label><textarea id="leadmsg" rows="3"></textarea></div>
+<button class="btn" type="submit" data-i="sendRequest"></button><div id="leadresult"></div></form></div></section>
+<section id="admin"><h2 class="sec" data-i="admin"></h2><p class="sub" data-i="adminSub"></p><div class="panel" id="adminbox"></div></section>
+</main>
+<footer><div class="wrap footgrid">
+<div><b id="footname"></b><p id="foottag"></p><p data-i="demoNote"></p></div>
+<div><b data-i="contact"></b><p id="footcontact"></p></div>
+<div><b data-i="newsletter"></b><p data-i="newsletterSub"></p>
+<form id="newsform"><div class="row"><input id="newsinput" required aria-label="newsletter"><button class="btn small" type="submit" data-i="join"></button></div><div id="newsresult"></div></form></div>
+</div></footer>
+<div class="drawer" id="cartdrawer" role="dialog" aria-modal="true" aria-label="cart"><div class="shade" data-close-cart></div><div class="sheet">
+<button class="x" data-close-cart type="button" aria-label="close">✕</button><h2 data-i="cart"></h2><div id="cartbody"></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="shade" data-close-modal></div><div class="box">
+<button class="x" data-close-modal type="button" aria-label="close">✕</button><div id="modalbody"></div></div></div>
+<button class="chatfab" id="chatfab" type="button"></button>
+<div class="chatbox" id="chatbox" role="dialog" aria-label="chat">
+<div style="padding:14px;border-bottom:1px solid var(--border)"><b data-i="chatTitle"></b><div class="cat" data-i="chatSub"></div></div>
+<div class="chatlog" id="chatlog"></div>
+<form class="chatform" id="chatform"><input id="chatinput" autocomplete="off"><button class="btn small" type="submit" data-i="send"></button></form></div>
+<script>
+"use strict";
+const SETTINGS={shopName:"نوا",shopNameEn:"Nova",tagline:"فروشگاه دیجیتال و گجت",taglineEn:"Digital & Gadget Store",announcement:"جشنواره فروش نوا: با کد NOVA10 ده درصد تخفیف اضافه بگیرید · ارسال رایگان سفارش‌های بالای ۲ میلیون تومان",announcementEn:"Nova Sale Festival: get an extra 10% off with code NOVA10 · Free shipping on orders over 2,000,000 تومان",heroTitle:"هر گجتی که لازم داری، اینجاست.",heroTitleEn:"Every gadget you need is here.",heroSubtitle:"موبایل، هدفون، قطعات کامپیوتر، لوازم گیمینگ و اکسسوری‌های دیجیتال با گارانتی رسمی، مهلت تست ۷ روزه و ارسال سریع. نمی‌دانی چه بخری؟ آزمون انتخاب نوا در یک دقیقه بهترین گزینه را برایت پیدا می‌کند.",heroSubtitleEn:"Phones, headphones, PC parts, gaming gear and digital accessories with official warranty, a 7-day trial period and fast shipping. Not sure what to buy? The Nova Gadget Finder finds your best match in one minute.",couponCode:"NOVA10",couponPercent:10,freeShippingThreshold:2000000,shippingFee:79000,expressFee:149000,accent:"#0066ff"};
+const CATS={"موبایل و تبلت":"Phones & Tablets","صوتی":"Audio","کامپیوتر و گیمینگ":"Computers & Gaming","لوازم جانبی":"Accessories","ساعت و پوشیدنی":"Watches & Wearables","گجت‌های هوشمند":"Smart Gadgets","خانه هوشمند":"Smart Home"};
+const BADGES={"ارتقای سیستم":"System Upgrade","شارژ سریع":"Fast Charging","پیشنهاد گیمرها":"Gamers' Pick","جدید":"New","پیشنهاد نوا":"Nova's Pick","پرفروش":"Best Seller"};
+const PRODUCTS=[
+[34,"ssd","کامپیوتر و گیمینگ",4850000,5600000,"ارتقای سیستم",1,18,"حافظه SSD اینترنال نوا مدل Velocity ظرفیت ۱ ترابایت","SSD پرسرعت NVMe برای بوت چندثانیه‌ای ویندوز و لود فوری بازی‌ها؛ ارتقای ارزان و محسوس برای لپ‌تاپ و سیستم‌های قدیمی.","ظرفیت: ۱ ترابایت\nرابط: NVMe PCIe Gen4\nسرعت خواندن: تا ۷۰۰۰ مگابایت بر ثانیه\nفرم‌فکتور: M.2 2242","گارانتی ۳۶ ماهه نوا","Nova Velocity Internal SSD 1TB","High-speed NVMe SSD for seconds-fast Windows boot and instant game loading; an affordable, noticeable upgrade for laptops and older systems.","Capacity: 1TB\nInterface: NVMe PCIe Gen4\nRead speed: up to 7,000 MB/s\nForm factor: M.2 2242"],
+[32,"charger","لوازم جانبی",640000,790000,"شارژ سریع",1,45,"شارژر سریع ۳۳ واتی نوا مدل Turbo","آداپتور شارژ سریع USB-C با توان ۳۳ وات برای گوشی، تبلت و هندزفری؛ محافظ حرارتی و قطع خودکار هنگام شارژ کامل.","توان خروجی: ۳۳ وات\nپورت: USB-C\nپروتکل‌ها: PD و QC\nمحافظ: حرارت، اضافه‌ولتاژ و اتصال کوتاه","گارانتی ۱۸ ماهه نوا","Nova Turbo 33W Fast Charger","33W USB-C fast-charging adapter for phones, tablets and earbuds, with heat protection and auto cut-off when fully charged.","Output: 33W\nPort: USB-C\nProtocols: PD and QC\nProtection: heat, over-voltage and short circuit"],
+[30,"mousepad","لوازم جانبی",890000,1190000,"پیشنهاد گیمرها",1,24,"ماوس‌پد گیمینگ RGB نوا مدل Glow XL","ماوس‌پد بزرگ با نورپردازی RGB دور لبه، سطح پارچه‌ای روان برای حرکت دقیق ماوس و زیره ضدلغزش؛ هم برای بازی، هم برای میز کاری که دوست داری بدرخشد.","ابعاد: ۸۰×۳۰ سانتی‌متر\nنورپردازی: RGB با ۱۴ حالت\nجنس سطح: پارچه میکروفایبر\nاتصال: USB\nضخامت: ۴ میلی‌متر","گارانتی ۱۲ ماهه نوا","Nova Glow XL RGB Gaming Mousepad","Large mousepad with RGB edge lighting, a smooth fabric surface for precise mouse movement and an anti-slip base; for gaming and for a desk you want to shine.","Size: 80×30 cm\nLighting: RGB with 14 modes\nSurface: microfiber fabric\nConnection: USB\nThickness: 4 mm"],
+[29,"smartphone","موبایل و تبلت",24900000,27900000,"جدید",1,12,"گوشی هوشمند نوا فون","دوربین سه‌گانه ۵۰ مگاپیکسلی، نمایشگر ۱۲۰ هرتزی و شارژ فوق‌سریع؛ پرچم‌دار نوا برای هر روز.","نمایشگر: ۶٫۷ اینچ AMOLED، ۱۲۰ هرتز\nدوربین: سه‌گانه ۵۰ مگاپیکسل\nحافظه: ۲۵۶ گیگابایت، رم ۱۲\nشارژ سریع: ۶۷ وات","گارانتی ۱۸ ماهه نوا","Nova Phone Smartphone","Triple 50MP camera, 120Hz display and ultra-fast charging; Nova's everyday flagship.","Display: 6.7-inch AMOLED, 120Hz\nCamera: triple 50MP\nStorage: 256GB, 12GB RAM\nFast charging: 67W"],
+[28,"laptop","کامپیوتر و گیمینگ",38500000,42900000,"پیشنهاد نوا",1,6,"لپ‌تاپ نوا بوک","بدنه فلزی باریک، نمایشگر ۱۴ اینچی باکیفیت و باتری تمام‌روز؛ همراه مطمئن کار، دانشگاه و سفر.","پردازنده: Intel Core i7 نسل ۱۳\nرم: ۱۶ گیگابایت\nحافظه: ۵۱۲ گیگابایت SSD\nنمایشگر: ۱۴ اینچ 2.8K","گارانتی ۲۴ ماهه نوا","Nova Book Laptop","Slim metal body, high-quality 14-inch display and all-day battery; a reliable companion for work, university and travel.","CPU: 13th-gen Intel Core i7\nRAM: 16GB\nStorage: 512GB SSD\nDisplay: 14-inch 2.8K"],
+[27,"headphones","صوتی",4890000,5990000,"پرفروش",1,14,"هدفون بی‌سیم نوا پرو","حذف نویز فعال، صدای Hi-Res و تا ۴۰ ساعت پخش مداوم؛ بالشتک‌های نرم و میکروفون شفاف برای مکالمه.","حذف نویز: فعال (ANC)\nباتری: تا ۴۰ ساعت\nاتصال: بلوتوث ۵٫۳\nشارژ سریع: ۱۰ دقیقه، ۵ ساعت پخش","گارانتی ۱۸ ماهه نوا","Nova Pro Wireless Headphones","Active noise cancelling, Hi-Res sound and up to 40 hours of playback; soft cushions and a clear microphone for calls.","Noise cancelling: active (ANC)\nBattery: up to 40 hours\nConnection: Bluetooth 5.3\nQuick charge: 10 minutes for 5 hours"],
+[15,"smartwatch","ساعت و پوشیدنی",3450000,null,"جدید",1,9,"ساعت هوشمند نوا واچ","نمایشگر روشن AMOLED، پایش ضربان قلب، خواب و ورزش، تماس بلوتوثی و باتری چندروزه در بدنه‌ای سبک.","نمایشگر: ۱٫۴۳ اینچ AMOLED\nسنسورها: ضربان قلب، اکسیژن خون، خواب\nباتری: تا ۱۰ روز\nمقاومت: 5ATM","گارانتی ۱۸ ماهه نوا","Nova Watch Smartwatch","Bright AMOLED display, heart-rate, sleep and workout tracking, Bluetooth calls and multi-day battery in a light body.","Display: 1.43-inch AMOLED\nSensors: heart rate, blood oxygen, sleep\nBattery: up to 10 days\nResistance: 5ATM"],
+[35,"stand","لوازم جانبی",1150000,1450000,null,0,30,"پایه لپ‌تاپ آلومینیومی نوا مدل Ergo","پایه تاشو و قابل تنظیم آلومینیومی که نمایشگر را هم‌سطح چشم می‌آورد؛ گردن و کمرت در ساعت‌های طولانی کار تشکر می‌کنند.","جنس: آلومینیوم\nقابلیت تنظیم: ارتفاع و زاویه\nسازگار با: لپ‌تاپ ۱۰ تا ۱۷ اینچ\nوزن: ۸۵۰ گرم، تاشو و قابل حمل","گارانتی ۱۲ ماهه نوا","Nova Ergo Aluminium Laptop Stand","Foldable, adjustable aluminium stand that raises the screen to eye level; your neck and back will thank you during long work hours.","Material: aluminium\nAdjustment: height and angle\nFits: 10–17 inch laptops\nWeight: 850g, foldable and portable"],
+[33,"cable","لوازم جانبی",290000,null,null,0,90,"کابل شارژ بافته‌شده USB-C نوا مدل Flex ۲ متری","کابل دولایه بافته‌شده نایلونی با تحمل خمش بالا، شارژ سریع تا ۱۰۰ وات و انتقال داده؛ دو متر طول برای آزادی کامل کنار تخت و میز کار.","طول: ۲ متر\nتوان شارژ: تا ۱۰۰ وات\nجنس روکش: نایلون بافته‌شده\nانتقال داده: ۴۸۰ مگابیت بر ثانیه","گارانتی ۱۲ ماهه نوا","Nova Flex Braided USB-C Cable 2m","Double-braided nylon cable with high bend tolerance, up to 100W fast charging and data transfer; two metres for complete freedom by the bed or desk.","Length: 2m\nCharging: up to 100W\nJacket: braided nylon\nData: 480 Mbps"],
+[31,"phonecase","لوازم جانبی",390000,520000,null,0,60,"قاب محافظ گوشی نوا مدل Shield","قاب ضدضربه با گوشه‌های تقویت‌شده و لبه برجسته دور دوربین و نمایشگر؛ سبک، خوش‌دست و بدون اینکه طراحی گوشی را پنهان کند.","جنس: پلی‌کربنات و TPU\nمحافظت: ضدضربه تا ۲ متر\nلبه نمایشگر: برجسته ۱٫۲ میلی‌متر\nوزن: ۲۸ گرم","ضمانت اصالت کالا","Nova Shield Phone Case","Shockproof case with reinforced corners and raised edges around camera and screen; light, grippy and without hiding the phone's design.","Material: polycarbonate and TPU\nProtection: drop-proof up to 2m\nScreen edge: raised 1.2mm\nWeight: 28g"],
+[26,"tablet","موبایل و تبلت",14900000,16900000,null,0,8,"تبلت نوا پد","نمایشگر بزرگ ۱۱ اینچی، قلم هوشمند و باتری قدرتمند؛ برای مطالعه، فیلم، کلاس آنلاین و کار سبک.","نمایشگر: ۱۱ اینچ 2.5K\nحافظه: ۲۵۶ گیگابایت\nرم: ۸ گیگابایت\nباتری: ۸۰۰۰ میلی‌آمپرساعت","گارانتی ۱۸ ماهه نوا","Nova Pad Tablet","Large 11-inch display, smart stylus and powerful battery; for reading, movies, online classes and light work.","Display: 11-inch 2.5K\nStorage: 256GB\nRAM: 8GB\nBattery: 8,000 mAh"],
+[25,"powerbank","موبایل و تبلت",1190000,1450000,"پرفروش",0,64,"پاوربانک نوا شارژ ۲۰۰۰۰","شارژ سریع ۲۲٫۵ واتی با نمایشگر درصد باتری و کابل‌های داخلی؛ موبایلت را چند بار کامل شارژ کن.","ظرفیت: ۲۰۰۰۰ میلی‌آمپرساعت\nشارژ سریع: ۲۲٫۵ وات\nخروجی: USB-C و دو USB-A\nنمایشگر: درصد باتری","گارانتی ۱۲ ماهه نوا","Nova Charge 20000 Power Bank","22.5W fast charging with a battery-percentage display and built-in cables; fully charge your phone several times.","Capacity: 20,000 mAh\nFast charging: 22.5W\nOutputs: USB-C and two USB-A\nDisplay: battery percentage"],
+[24,"controller","کامپیوتر و گیمینگ",3290000,3890000,"پرفروش",0,19,"دسته بازی بی‌سیم نوا پلی","ویبره دقیق، تریگرهای آنالوگ و باتری ۴۰ ساعته؛ سازگار با کامپیوتر، موبایل و کنسول.","اتصال: بلوتوث، دانگل و USB-C\nباتری: تا ۴۰ ساعت\nسازگاری: PC، موبایل و کنسول\nویبره: دو موتوره","گارانتی ۱۲ ماهه نوا","Nova Play Wireless Game Controller","Precise rumble, analogue triggers and a 40-hour battery; compatible with PC, phone and console.","Connection: Bluetooth, dongle and USB-C\nBattery: up to 40 hours\nCompatibility: PC, phone and console\nRumble: dual motor"],
+[23,"vr","گجت‌های هوشمند",18900000,21900000,"جدید",0,7,"هدست واقعیت مجازی نوا وی‌آر","ورود به دنیای بازی و فیلم با نمایشگر 4K و ردیابی دقیق حرکت؛ بدون نیاز به کامپیوتر، آماده بازی است.","نمایشگر: 4K با نرخ ۹۰ هرتز\nپردازنده: هشت‌هسته‌ای\nحافظه: ۲۵۶ گیگابایت\nکنترلر: دو عدد با ردیابی حرکت","گارانتی ۱۸ ماهه نوا","Nova VR Virtual Reality Headset","Step into games and movies with a 4K display and precise motion tracking; ready to play with no PC required.","Display: 4K at 90Hz\nProcessor: octa-core\nStorage: 256GB\nControllers: two, with motion tracking"],
+[22,"drone","گجت‌های هوشمند",16500000,18900000,null,0,5,"پهپاد دوربین‌دار نوا ایر","تصویربرداری هوایی 4K با گیمبال سه‌محوره و پرواز پایدار؛ گجتی حرفه‌ای برای فیلم‌سازها و ماجراجوها.","دوربین: 4K با گیمبال سه‌محوره\nزمان پرواز: تا ۳۴ دقیقه\nبرد کنترل: تا ۸ کیلومتر\nوزن: ۲۴۹ گرم","گارانتی ۱۲ ماهه نوا","Nova Air Camera Drone","4K aerial filming with a 3-axis gimbal and stable flight; a professional gadget for filmmakers and adventurers.","Camera: 4K with 3-axis gimbal\nFlight time: up to 34 minutes\nRange: up to 8 km\nWeight: 249g"],
+[21,"smarthub","خانه هوشمند",2990000,3490000,"پیشنهاد نوا",0,16,"هاب خانه هوشمند نوا هوم","مرکز کنترل همه گجت‌های خانه با دستیار صوتی و صدای فراگیر؛ چراغ، دوربین و سنسورها را از یک جا مدیریت کن.","دستیار صوتی: فارسی و انگلیسی\nاتصال: وای‌فای و بلوتوث\nسازگاری: چراغ، دوربین و سنسور هوشمند\nصدا: اسپیکر ۳۶۰ درجه","گارانتی ۱۸ ماهه نوا","Nova Home Smart Hub","Control centre for all your home gadgets with a voice assistant and immersive sound; manage lights, cameras and sensors from one place.","Voice assistant: Persian and English\nConnection: Wi-Fi and Bluetooth\nCompatibility: smart lights, cameras and sensors\nSound: 360-degree speaker"],
+[20,"lamp","خانه هوشمند",1450000,null,"جدید",0,13,"چراغ هوشمند نوا لایت","نور قابل تنظیم در سه دمای رنگ با کنترل لمسی و اپلیکیشن؛ نور درست برای مطالعه، کار و استراحت.","دمای رنگ: ۲۷۰۰ تا ۶۵۰۰ کلوین\nکنترل: لمسی و اپلیکیشن\nاتصال: وای‌فای\nبازو: منعطف و قابل تنظیم","گارانتی ۱۲ ماهه نوا","Nova Light Smart Lamp","Adjustable light in three colour temperatures with touch and app control; the right light for reading, work and rest.","Colour temperature: 2700–6500K\nControl: touch and app\nConnection: Wi-Fi\nArm: flexible and adjustable"],
+[19,"camera","خانه هوشمند",1890000,2290000,null,0,23,"دوربین هوشمند نوا کم","نظارت خانه از هر جا با تصویر Full HD، دید در شب و تشخیص حرکت؛ نصب و راه‌اندازی در چند دقیقه.","کیفیت تصویر: 1080p Full HD\nدید در شب: تا ۱۰ متر\nزاویه دید: ۱۱۰ درجه\nذخیره‌سازی: کارت حافظه و ابری","گارانتی ۱۲ ماهه نوا","Nova Cam Smart Camera","Watch your home from anywhere with Full HD video, night vision and motion detection; set up in minutes.","Video: 1080p Full HD\nNight vision: up to 10m\nField of view: 110 degrees\nStorage: memory card and cloud"],
+[18,"mouse","کامپیوتر و گیمینگ",890000,1090000,null,0,55,"ماوس بی‌سیم نوا کلیک","طراحی ارگونومیک، کلیک بی‌صدا و دقت قابل تنظیم؛ ماوسی دقیق برای کار طولانی بدون خستگی دست.","دقت: تا ۴۰۰۰ DPI\nاتصال: دانگل ۲٫۴ گیگاهرتز و بلوتوث\nباتری: تا ۱۲ ماه\nکلیک: بی‌صدا","گارانتی ۱۲ ماهه نوا","Nova Click Wireless Mouse","Ergonomic design, silent clicks and adjustable precision; an accurate mouse for long work without hand fatigue.","Precision: up to 4000 DPI\nConnection: 2.4GHz dongle and Bluetooth\nBattery: up to 12 months\nClicks: silent"],
+[17,"keyboard","کامپیوتر و گیمینگ",2980000,null,null,0,11,"کیبورد مکانیکی نوا کی","سوییچ‌های روان و کم‌صدا، بدنه آلومینیومی و نورپردازی RGB قابل تنظیم؛ برای کار، برنامه‌نویسی و بازی.","اتصال: بی‌سیم، بلوتوث و USB-C\nسوییچ: مکانیکی خطی\nنورپردازی: RGB\nباتری: تا ۸۰ ساعت","گارانتی ۱۲ ماهه نوا","Nova Key Mechanical Keyboard","Smooth, quiet switches, aluminium body and adjustable RGB lighting; for work, coding and gaming.","Connection: wireless, Bluetooth and USB-C\nSwitches: linear mechanical\nLighting: RGB\nBattery: up to 80 hours"],
+[16,"band","ساعت و پوشیدنی",1290000,1590000,null,0,41,"مچ‌بند هوشمند نوا فیت","ردیاب سبک فعالیت روزانه با پایش خواب و ضربان قلب و باتری دو هفته‌ای؛ همراه همیشگی ورزش تو.","نمایشگر: ۱٫۶۲ اینچ AMOLED\nحالت ورزشی: بیش از ۱۲۰ حالت\nباتری: تا ۱۴ روز\nوزن: ۲۷ گرم","گارانتی ۱۲ ماهه نوا","Nova Fit Smart Band","Light daily activity tracker with sleep and heart-rate monitoring and a two-week battery; your constant workout companion.","Display: 1.62-inch AMOLED\nSport modes: 120+\nBattery: up to 14 days\nWeight: 27g"],
+[14,"speaker","صوتی",2290000,2790000,null,0,18,"اسپیکر بلوتوثی نوا ساند","بیس عمیق و صدای فراگیر ۳۶۰ درجه در ابعادی جمع‌وجور؛ مناسب خانه، دورهمی و سفر.","توان خروجی: ۳۰ وات\nباتری: تا ۱۸ ساعت پخش\nاتصال: بلوتوث ۵٫۳ و AUX\nمقاومت: IPX7","گارانتی ۱۲ ماهه نوا","Nova Sound Bluetooth Speaker","Deep bass and 360-degree immersive sound in a compact size; great for home, gatherings and travel.","Output: 30W\nBattery: up to 18 hours\nConnection: Bluetooth 5.3 and AUX\nResistance: IPX7"],
+[13,"earbuds","صوتی",1790000,2190000,null,0,32,"هندزفری بی‌سیم نوا بادز","صدای شفاف با حذف نویز مکالمه، کیس شارژ سریع و مقاومت در برابر تعریق؛ انتخابی سبک برای هر روز.","اتصال: بلوتوث ۵٫۳\nحذف نویز: مکالمه (ENC)\nباتری: تا ۳۰ ساعت با کیس\nمقاومت: IPX5","گارانتی ۱۲ ماهه نوا","Nova Buds Wireless Earbuds","Clear sound with call noise cancelling, a fast-charge case and sweat resistance; a light everyday choice.","Connection: Bluetooth 5.3\nNoise cancelling: call (ENC)\nBattery: up to 30 hours with case\nResistance: IPX5"]
+].map(a=>({id:a[0],imageKey:a[1],category:a[2],price:a[3],compareAt:a[4],badge:a[5],featured:!!a[6],stock:a[7],name:a[8],description:a[9],specs:a[10],warranty:a[11],nameEn:a[12],descriptionEn:a[13],specsEn:a[14]}));
+const POSTS=[
+{id:6,imageKey:"controller",category:"review",score:90,readMinutes:3,titleFa:"بررسی دسته بازی Play: کنترل دقیق، باتری طولانی",titleEn:"Play Controller Review: Precise Control, Long Battery",excerptFa:"تریگر تطبیقی، لرزش دقیق و ۴۰ ساعت بازی با یک شارژ. دسته Play برای کدام گیمرها ساخته شده؟",excerptEn:"Adaptive triggers, precise rumble and 40 hours per charge. Who is the Play controller made for?",bodyFa:"دسته Play در دست حس یک محصول جدی را می‌دهد: بدنه خوش‌ساخت، دکمه‌های نرم و دقیق و تریگرهایی که در بازی‌های مسابقه‌ای و شوتر مقاومت واقعی ایجاد می‌کنند.\n\nباتری ۴۰ ساعته یعنی هفته‌ها بازی بدون کابل، و اتصال بلوتوثی با کامپیوتر، کنسول و موبایل بدون دردسر جفت می‌شود. لرزش دو موتوره هم جهت و شدت ضربه را خوب منتقل می‌کند.\n\nبرای گیمرهای رقابتی حرفه‌ای شاید تنظیمات نرم‌افزاری عمیق‌تری بخواهند، اما برای بیشتر بازیکن‌ها Play تعادل عالی قیمت، کیفیت و باتری است.",bodyEn:"The Play controller feels like a serious product in hand: solid build, soft precise buttons and triggers that add real resistance in racing and shooter games.\n\nThe 40-hour battery means weeks of wireless play, and Bluetooth pairing with PC, console and phone is painless. Dual-motor rumble communicates direction and impact intensity well.\n\nPro competitive players may want deeper software tuning, but for most gamers the Play is an excellent balance of price, quality and battery.",prosFa:"تریگر تطبیقی و لرزش دقیق\nباتری ۴۰ ساعته\nسازگار با PC، کنسول و موبایل",prosEn:"Adaptive triggers and precise rumble\n40-hour battery\nWorks with PC, console and phone",consFa:"تنظیمات نرم‌افزاری محدود است",consEn:"Software customization is limited"},
+{id:5,imageKey:"ssd",category:"guide",score:0,readMinutes:4,titleFa:"ارتقای سیستم با SSD: ارزان‌ترین سرعت ممکن",titleEn:"Upgrade with an SSD: The Cheapest Speed You Can Buy",excerptFa:"لپ‌تاپت کند شده؟ قبل از خرید سیستم جدید، این ارتقای چندمیلیونی را امتحان کن؛ تفاوتش باورنکردنی است.",excerptEn:"Laptop feeling slow? Before buying a new machine, try this upgrade — the difference is hard to believe.",bodyFa:"اگر سیستم تو هنوز هارد مکانیکی دارد یا SSD قدیمی و کندی رویش است، تعویض حافظه با یک SSD NVMe سریع‌ترین و محسوس‌ترین ارتقاست: بوت ویندوز از دقیقه به ثانیه می‌رسد و باز شدن برنامه‌ها و لود بازی‌ها تقریباً آنی می‌شود.\n\nهنگام خرید به سه چیز نگاه کن: رابط (NVMe از SATA چند برابر سریع‌تر است)، ظرفیت (۱ ترابایت برای بیشتر کاربرها نقطه شیرین قیمت و فضاست) و گارانتی معتبر، چون حافظه قلب داده‌های توست.\n\nنصب در بیشتر لپ‌تاپ‌ها و سیستم‌ها کمتر از نیم ساعت طول می‌کشد و با یک کابل یا محفظه ارزان می‌توانی اطلاعات هارد قبلی را منتقل کنی. SSD Velocity نوا با سرعت خواندن ۷۰۰۰ مگابایت و گارانتی سه ساله، دقیقاً برای همین ارتقا ساخته شده است.",bodyEn:"If your machine still runs a mechanical hard drive or an old, slow SSD, swapping in an NVMe SSD is the fastest, most noticeable upgrade: Windows boot drops from minutes to seconds, and apps and game levels load almost instantly.\n\nCheck three things when buying: interface (NVMe is several times faster than SATA), capacity (1TB is the price-to-space sweet spot for most people) and a solid warranty, because storage holds your data.\n\nInstallation takes under half an hour on most laptops and desktops, and a cheap enclosure lets you clone your old drive. The Nova Velocity SSD, with 7,000 MB/s reads and a three-year warranty, is built exactly for this upgrade.",prosFa:"بوت و لود چند برابر سریع‌تر\nارزان‌تر از خرید سیستم جدید\nنصب ساده در بیشتر دستگاه‌ها",prosEn:"Boot and load times several times faster\nFar cheaper than a new machine\nEasy install on most devices",consFa:"باید سازگاری اسلات M.2 را بررسی کنی\nانتقال اطلاعات کمی زمان می‌برد",consEn:"Check M.2 slot compatibility first\nCloning your data takes a little time"},
+{id:4,imageKey:"mousepad",category:"review",score:85,readMinutes:3,titleFa:"بررسی ماوس‌پد RGB Glow XL: میزت را روشن کن",titleEn:"Glow XL RGB Mousepad Review: Light Up Your Desk",excerptFa:"سطح بزرگ، حرکت روان و نور RGB دور لبه. یک ماوس‌پد چقدر می‌تواند تجربه بازی و کار را عوض کند؟",excerptEn:"A huge surface, smooth glide and RGB edge lighting. How much can a mousepad change gaming and work?",bodyFa:"Glow XL از آن گجت‌هایی است که اول به خاطر نورش می‌خری و بعد به خاطر سطحش نگهش می‌داری. ابعاد ۸۰ در ۳۰ سانتی‌متر یعنی کیبورد و ماوس روی یک سطح یکدست قرار می‌گیرند و حرکت‌های بزرگ ماوس در بازی‌های شوتر بدون لبه و مانع انجام می‌شود.\n\nسطح پارچه‌ای میکروفایبر تعادل خوبی بین سرعت و کنترل دارد و زیره ضدلغزش حتی در بازی‌های پرهیجان سر جایش می‌ماند. نور RGB با ۱۴ حالت، از رنگ ثابت مینیمال تا موج رنگی، با یک دکمه عوض می‌شود.\n\nتنها نکته، نیاز به یک پورت USB برای نور است و سطح روشن‌تر گردوغبار را بیشتر نشان می‌دهد. برای ستاپ گیمینگ یا میز کاری که دوست داری شخصیت داشته باشد، انتخابی کم‌هزینه و پراثر است.",bodyEn:"The Glow XL is the kind of gadget you buy for the lights and keep for the surface. At 80×30 cm, keyboard and mouse share one even plane, and big mouse movements in shooters happen without edges or obstacles.\n\nThe microfiber cloth surface balances speed and control well, and the anti-slip base stays put even in intense games. RGB lighting cycles through 14 modes — from minimal solid color to rainbow wave — with one button.\n\nThe only caveats: it needs a USB port for the lights, and dust shows more on the surface. For a gaming setup or a desk with personality, it is a low-cost, high-impact upgrade.",prosFa:"سطح بزرگ و یکدست برای کیبورد و ماوس\nحرکت روان و کنترل دقیق\n۱۴ حالت نور RGB\nزیره ضدلغزش مطمئن",prosEn:"Large, even surface for keyboard and mouse\nSmooth glide with precise control\n14 RGB lighting modes\nReliable anti-slip base",consFa:"برای نور به پورت USB نیاز دارد\nگردوغبار روی سطح دیده می‌شود",consEn:"Lights need a USB port\nDust shows on the surface"},
+{id:3,imageKey:"powerbank",category:"guide",score:0,readMinutes:4,titleFa:"راهنمای خرید پاوربانک: ظرفیت واقعی یعنی چه؟",titleEn:"Power Bank Buying Guide: What Capacity Really Means",excerptFa:"عدد روی جعبه با شارژی که به گوشی می‌رسد یکی نیست. قبل از خرید پاوربانک این سه نکته را بدان.",excerptEn:"The number on the box is not what reaches your phone. Know these three things before buying a power bank.",bodyFa:"ظرفیت پاوربانک با میلی‌آمپرساعت نوشته می‌شود، اما به دلیل تبدیل ولتاژ و تلفات، حدود ۶۰ تا ۷۰ درصد آن به گوشی می‌رسد. پاوربانک ۲۰ هزار میلی‌آمپری، گوشی ۵۰۰۰ میلی‌آمپری را حدود دو و نیم تا سه بار کامل شارژ می‌کند.\n\nتوان خروجی به اندازه ظرفیت مهم است: خروجی ۲۲٫۵ وات یعنی شارژ سریع واقعی، در حالی که خروجی ۱۰ وات گوشی‌های جدید را کند شارژ می‌کند. به تعداد و نوع پورت‌ها هم نگاه کن؛ USB-C دوطرفه یعنی خود پاوربانک هم سریع شارژ می‌شود.\n\nبرای سفر و استفاده روزانه، ۱۰ تا ۲۰ هزار میلی‌آمپر با شارژ سریع بهترین تعادل وزن و ظرفیت است. مدل Power نوا هر سه معیار را دارد و درصد شارژ را روی نمایشگر نشان می‌دهد.",bodyEn:"Power bank capacity is written in milliamp-hours, but voltage conversion and losses mean only about 60–70% reaches your phone. A 20,000 mAh bank fully charges a 5,000 mAh phone roughly two and a half to three times.\n\nOutput power matters as much as capacity: 22.5W means real fast charging, while 10W slowly charges modern phones. Check ports too — two-way USB-C means the bank itself also charges fast.\n\nFor travel and daily use, 10,000–20,000 mAh with fast charging is the best weight-to-capacity balance. The Nova Power model ticks all three boxes and shows charge percentage on its display.",prosFa:"ظرفیت واقعی حدود ۶۵ درصد عدد روی جعبه است\nتوان خروجی شارژ سریع را تعیین می‌کند\nUSB-C دوطرفه شارژ خود پاوربانک را سریع می‌کند",prosEn:"Real capacity is about 65% of the box number\nOutput wattage decides fast charging\nTwo-way USB-C speeds up recharging the bank",consFa:"مدل‌های خیلی بزرگ برای جیب سنگین‌اند\nشارژ بی‌سیم معمولاً کندتر است",consEn:"Very large models are heavy for a pocket\nWireless charging is usually slower"},
+{id:2,imageKey:"smartwatch",category:"compare",score:0,readMinutes:3,titleFa:"ساعت هوشمند یا مچ‌بند؟ کدام برای توست؟",titleEn:"Smartwatch or Fitness Band: Which One Is for You?",excerptFa:"هر دو ضربان و خواب را می‌سنجند، اما تجربه‌شان زمین تا آسمان فرق دارد. راهنمای انتخاب بر اساس سبک زندگی.",excerptEn:"Both track heart rate and sleep, but the experience is worlds apart. A lifestyle-based buying guide.",bodyFa:"اگر فقط می‌خواهی قدم، خواب و تمرینت ثبت شود و باتری را ماهی یک بار شارژ کنی، مچ‌بند هوشمند انتخاب عاقلانه‌تر و ارزان‌تری است. سبک است، روی مچ حس نمی‌شود و برای ورزش روزانه کاملاً کافی است.\n\nساعت هوشمند وقتی می‌ارزد که نمایشگر بزرگ، اعلان‌ها، تماس، پرداخت و اپلیکیشن‌های بیشتر می‌خواهی؛ یعنی یک کامپیوتر کوچک روی مچ، با باتری کوتاه‌تر و قیمت بالاتر.\n\nقانون ساده: ورزش و سلامت با بودجه محدود = مچ‌بند. ارتباط و امکانات کامل = ساعت هوشمند. هر دو را در فروشگاه نوا می‌توانی کنار هم مقایسه کنی.",bodyEn:"If you only want steps, sleep and workouts tracked and prefer charging once a month, a fitness band is the smarter, cheaper choice. It is light, disappears on the wrist and covers daily exercise completely.\n\nA smartwatch earns its price when you want a big display, notifications, calls, payments and more apps — a small computer on your wrist, with shorter battery life and a higher price.\n\nSimple rule: sport and health on a budget = band. Full connectivity and features = smartwatch. You can compare both side by side in the Nova store.",prosFa:"مچ‌بند: باتری سه هفته‌ای و قیمت کمتر\nساعت: نمایشگر بزرگ و امکانات کامل\nهر دو پایش دقیق خواب و ضربان دارند",prosEn:"Band: three-week battery, lower price\nWatch: big display, full features\nBoth track sleep and heart rate well",consFa:"مچ‌بند اعلان و تماس محدودی دارد\nساعت باتری کوتاه‌تری دارد",consEn:"Band has limited notifications and calls\nWatch battery is shorter"},
+{id:1,imageKey:"headphones",category:"review",score:88,readMinutes:4,titleFa:"بررسی هدفون Silence Pro: سکوت، با یک دکمه",titleEn:"Silence Pro Headphones Review: Silence at a Tap",excerptFa:"حذف نویز فعال، ۴۰ ساعت باتری و صدایی که در مترو هم گم نمی‌شود. آیا Silence Pro ارزش قیمتش را دارد؟",excerptEn:"Active noise cancelling, 40-hour battery and sound that survives the metro. Is the Silence Pro worth it?",bodyFa:"اولین چیزی که در Silence Pro توجه را جلب می‌کند سکوت است. حذف نویز فعال صدای یکنواخت مترو، هواپیما و کولر را تقریباً محو می‌کند و برای تمرکز در محیط شلوغ، تفاوت را همان دقیقه اول حس می‌کنی.\n\nصدا گرم و متعادل است؛ بیس عمیق اما کنترل‌شده، و وکال شفاف می‌ماند. باتری ۴۰ ساعته یعنی هفته‌ای یک بار شارژ، و شارژ سریع ۱۰ دقیقه‌ای برای ۵ ساعت پخش، نجات‌بخش روزهای شلوغ است.\n\nبالشتک‌های نرم برای استفاده چندساعته راحت‌اند، هرچند در گرمای تابستان کمی گرم می‌شوند. جمع‌بندی: اگر زیاد در رفت‌وآمدی یا در فضای باز کار می‌کنی، این هدفون یکی از بهترین انتخاب‌های این بازه قیمت است.",bodyEn:"The first thing you notice with the Silence Pro is the silence. Active noise cancelling nearly erases the steady drone of the metro, a plane cabin or an air conditioner, and the difference is obvious within the first minute.\n\nThe sound is warm and balanced: deep but controlled bass, with vocals staying clear. The 40-hour battery means charging about once a week, and a 10-minute quick charge for 5 hours of playback saves busy days.\n\nThe soft ear cushions stay comfortable for hours, though they get warm in summer heat. Verdict: if you commute a lot or work in open spaces, this is one of the best picks in its price range.",prosFa:"حذف نویز فعال قدرتمند\nباتری ۴۰ ساعته و شارژ سریع\nصدای متعادل و بیس کنترل‌شده\nبالشتک راحت برای استفاده طولانی",prosEn:"Powerful active noise cancelling\n40-hour battery with quick charge\nBalanced sound, controlled bass\nComfortable cushions for long sessions",consFa:"در گرما کمی گرم می‌شود\nکیس حمل نسبتاً بزرگ است",consEn:"Gets warm in hot weather\nCarrying case is fairly large"}
+];
+const I={
+fa:{navHome:"خانه",navShop:"فروشگاه",navQuiz:"آزمون انتخاب",navBlog:"وبلاگ",navReviews:"نظر خریداران",navFaq:"پرسش‌های متداول",navOrder:"سفارش سایت",heroShop:"مشاهده فروشگاه",heroQuiz:"آزمون انتخاب گجت",saleEnds:"پایان جشنواره فروش تا",days:"روز",hours:"ساعت",mins:"دقیقه",secs:"ثانیه",featured:"محصولات ویژه",featuredSub:"منتخب نوا برای این هفته",shop:"فروشگاه",shopSub:"۲۳ محصول دیجیتال و گجت با گارانتی و مهلت تست ۷ روزه (قیمت‌ها نمونه و نمایشی‌اند)",searchPh:"جستجوی محصول…",all:"همه",sortFeat:"مرتب‌سازی: ویژه‌ها",sortCheap:"ارزان‌ترین",sortExp:"گران‌ترین",sortName:"نام",compare:"مقایسه",favorites:"علاقه‌مندی‌ها",noResult:"محصولی پیدا نشد.",addCart:"افزودن به سبد",details:"جزئیات",toman:"تومان",inStock:"موجود",stockLeft:"موجودی",outStock:"ناموجود",quiz:"آزمون انتخاب گجت",quizSub:"در ۴ سؤال، بهترین گجت را بر اساس نیاز و بودجه‌ات پیدا کن.",poll:"نظرسنجی علاقه‌مندی",pollSub:"بیشتر به کدام دسته علاقه داری؟ رأی تو روی همین دستگاه ذخیره می‌شود.",blog:"وبلاگ بررسی محصول",blogSub:"بررسی و راهنمای خرید، فارسی و انگلیسی",reviews:"نظر خریداران",reviewsSub:"هنوز نظری ثبت نشده؛ اولین نظر را از صفحه یک محصول ثبت کن.",noReviews:"هنوز نظری ثبت نشده است.",faq:"پرسش‌های متداول",track:"پیگیری سفارش",orderCode:"کد سفارش",trackBtn:"پیگیری",orderSite:"سفارش طراحی سایت",orderSiteSub:"مثل نوا یک فروشگاه یا سایت می‌خواهی؟ درخواستت را ثبت کن (در این نسخه نمایشی فقط روی دستگاه خودت ذخیره می‌شود).",yourName:"نام تو",contactWay:"راه تماس (موبایل یا ایمیل)",siteType:"نوع سایت",explain:"توضیح",sendRequest:"ثبت درخواست",admin:"پنل مدیریت (نمایشی / demo)",adminSub:"همه تغییرات فقط روی همین مرورگر ذخیره می‌شود و روی سایت واقعی اثری ندارد.",cart:"سبد خرید",demoNote:"این یک نسخه نمایشی (دمو) از فروشگاه نوا است؛ محصولات و قیمت‌ها نمونه‌اند و پرداخت واقعی انجام نمی‌شود.",contact:"تماس با ما",soon:"به‌زودی",newsletter:"خبرنامه نوا",newsletterSub:"از تخفیف‌ها و محصولات جدید باخبر شو.",join:"عضویت",chatTitle:"راهنمای نوا",chatSub:"پاسخ خودکار به پرسش‌های رایج",send:"ارسال",chatFab:"💬 راهنما",readMore:"ادامه مطلب",minRead:"دقیقه مطالعه",pros:"نقاط قوت",cons:"نقاط ضعف",score:"امتیاز نوا",review:"بررسی",guide:"راهنما",compareCat:"مقایسه",specs:"مشخصات فنی",warranty:"گارانتی",quantity:"تعداد",favAdd:"افزودن به علاقه‌مندی",favRemove:"حذف از علاقه‌مندی",cmpAdd:"افزودن به مقایسه",cmpRemove:"حذف از مقایسه",prodReviews:"نظرهای این محصول",writeReview:"ثبت نظر",preQuestions:"پرسش پیش از خرید",askQ:"پرسش بپرس",answer:"پاسخ نوا",waitingAnswer:"در انتظار پاسخ",name:"نام",rating:"امتیاز",yourReview:"نظر تو",submit:"ثبت",savedLocal:"ثبت شد و روی همین دستگاه ذخیره شد.",emptyCart:"سبد خرید خالی است.",subtotal:"جمع کالاها",discount:"تخفیف",shipping:"هزینه ارسال",total:"مبلغ قابل پرداخت",coupon:"کد تخفیف",apply:"اعمال",couponOk:"کد تخفیف اعمال شد: ۱۰٪ تخفیف.",couponBad:"این کد تخفیف معتبر نیست.",freeShip:"ارسال رایگان",standard:"ارسال عادی",express:"ارسال فوری",checkout:"ادامه و پرداخت نمایشی",checkoutTitle:"تکمیل خرید (نمایشی)",fullName:"نام و نام خانوادگی",mobile:"شماره موبایل",address:"نشانی",payDemo:"پرداخت نمایشی",payNote:"این پرداخت کاملاً نمایشی است و هیچ پولی جابه‌جا نمی‌شود.",paySuccess:"پرداخت موفق (نمایشی)",payFail:"پرداخت ناموفق (نمایشی)",payCancel:"انصراف از پرداخت",orderDone:"سفارش نمایشی تو ثبت شد!",orderFailed:"پرداخت ناموفق بود؛ سفارش ثبت نشد. دوباره تلاش کن.",orderCancelled:"از پرداخت منصرف شدی؛ سبد خریدت سر جایش است.",statusPaid:"ثبت‌شده و در حال آماده‌سازی (نمایشی)",notFound:"سفارشی با این کد روی این دستگاه پیدا نشد.",remove:"حذف",account:"حساب کاربری (نمایشی)",login:"ورود",register:"ثبت‌نام",password:"رمز عبور",logout:"خروج",profile:"پروفایل",addresses:"نشانی‌ها",myOrders:"سفارش‌های من",addAddress:"افزودن نشانی",welcome:"خوش آمدی",authNote:"حساب فقط روی همین مرورگر ذخیره می‌شود؛ رمز واقعی‌ات را اینجا نزن.",wrongPass:"شماره یا رمز اشتباه است.",exists:"با این شماره قبلاً ثبت‌نام شده؛ وارد شو.",compareTitle:"مقایسه محصولات",compareEmpty:"هنوز محصولی برای مقایسه انتخاب نشده (حداکثر ۳ محصول).",favTitle:"علاقه‌مندی‌ها",favEmpty:"هنوز محصولی را به علاقه‌مندی‌ها اضافه نکرده‌ای.",quizStart:"شروع آزمون",quizNext:"بعدی",quizBack:"قبلی",quizResult:"پیشنهاد نوا برای تو",quizAgain:"آزمون دوباره",because:"چرا این؟",vote:"رأی بده",voted:"رأی تو ثبت شد.",votes:"رأی",leadDone:"درخواستت ثبت شد؛ در نسخه واقعی اینجا با تو تماس گرفته می‌شود.",newsDone:"عضویتت در خبرنامه ثبت شد.",adminProducts:"محصولات",adminOrders:"سفارش‌ها",adminLeads:"درخواست‌های سایت",adminQuestions:"پرسش‌ها",adminBlog:"افزودن مقاله",adminSettings:"تنظیمات",save:"ذخیره",price:"قیمت",stock:"موجودی",title:"عنوان",body:"متن",none:"موردی نیست.",answerBtn:"ثبت پاسخ",settingsSaved:"تنظیمات ذخیره شد.",chatHello:"سلام! من راهنمای خودکار نوا هستم. درباره ارسال، گارانتی، مرجوعی، پرداخت، تخفیف یا انتخاب محصول بپرس؛ مثلاً: «هدفون زیر ۳ میلیون»."},
+en:{navHome:"Home",navShop:"Shop",navQuiz:"Gadget Finder",navBlog:"Blog",navReviews:"Reviews",navFaq:"FAQ",navOrder:"Order a Website",heroShop:"Browse the shop",heroQuiz:"Gadget Finder Quiz",saleEnds:"Sale festival ends in",days:"days",hours:"hours",mins:"min",secs:"sec",featured:"Featured products",featuredSub:"Nova's picks for this week",shop:"Shop",shopSub:"23 digital products and gadgets with warranty and a 7-day trial (sample demo prices)",searchPh:"Search products…",all:"All",sortFeat:"Sort: featured",sortCheap:"Cheapest",sortExp:"Most expensive",sortName:"Name",compare:"Compare",favorites:"Favorites",noResult:"No products found.",addCart:"Add to cart",details:"Details",toman:"تومان",inStock:"In stock",stockLeft:"Stock",outStock:"Out of stock",quiz:"Gadget Finder Quiz",quizSub:"Answer 4 questions and find the best gadget for your needs and budget.",poll:"Interest poll",pollSub:"Which category interests you most? Your vote is stored on this device.",blog:"Product review blog",blogSub:"Reviews and buying guides in Persian and English",reviews:"Buyer reviews",reviewsSub:"No reviews yet; be the first from any product page.",noReviews:"No reviews yet.",faq:"Frequently asked questions",track:"Track your order",orderCode:"Order code",trackBtn:"Track",orderSite:"Order a website",orderSiteSub:"Want a store or website like Nova? Send a request (in this demo it is stored only on your device).",yourName:"Your name",contactWay:"Contact (mobile or email)",siteType:"Website type",explain:"Details",sendRequest:"Send request",admin:"Admin panel (demo)",adminSub:"All changes are stored only in this browser and do not affect a real site.",cart:"Shopping cart",demoNote:"This is a demo version of the Nova store; products and prices are samples and no real payment is taken.",contact:"Contact us",soon:"Coming soon",newsletter:"Nova newsletter",newsletterSub:"Hear about discounts and new products.",join:"Join",chatTitle:"Nova Guide",chatSub:"Automatic answers to common questions",send:"Send",chatFab:"💬 Guide",readMore:"Read more",minRead:"min read",pros:"Pros",cons:"Cons",score:"Nova score",review:"Review",guide:"Guide",compareCat:"Comparison",specs:"Specifications",warranty:"Warranty",quantity:"Quantity",favAdd:"Add to favorites",favRemove:"Remove from favorites",cmpAdd:"Add to compare",cmpRemove:"Remove from compare",prodReviews:"Reviews for this product",writeReview:"Write a review",preQuestions:"Pre-purchase questions",askQ:"Ask a question",answer:"Nova's answer",waitingAnswer:"Awaiting answer",name:"Name",rating:"Rating",yourReview:"Your review",submit:"Submit",savedLocal:"Saved on this device.",emptyCart:"Your cart is empty.",subtotal:"Subtotal",discount:"Discount",shipping:"Shipping",total:"Total to pay",coupon:"Coupon code",apply:"Apply",couponOk:"Coupon applied: 10% off.",couponBad:"This coupon code is not valid.",freeShip:"Free shipping",standard:"Standard shipping",express:"Express shipping",checkout:"Continue to demo payment",checkoutTitle:"Checkout (demo)",fullName:"Full name",mobile:"Mobile number",address:"Address",payDemo:"Demo payment",payNote:"This payment is fully simulated; no money moves.",paySuccess:"Successful payment (demo)",payFail:"Failed payment (demo)",payCancel:"Cancel payment",orderDone:"Your demo order is placed!",orderFailed:"Payment failed; the order was not placed. Try again.",orderCancelled:"You cancelled the payment; your cart is unchanged.",statusPaid:"Placed and being prepared (demo)",notFound:"No order with this code on this device.",remove:"Remove",account:"Account (demo)",login:"Log in",register:"Register",password:"Password",logout:"Log out",profile:"Profile",addresses:"Addresses",myOrders:"My orders",addAddress:"Add address",welcome:"Welcome",authNote:"The account is stored only in this browser; do not use a real password here.",wrongPass:"Wrong mobile number or password.",exists:"This number is already registered; log in instead.",compareTitle:"Compare products",compareEmpty:"No products selected for comparison yet (up to 3).",favTitle:"Favorites",favEmpty:"You have not added any favorites yet.",quizStart:"Start the quiz",quizNext:"Next",quizBack:"Back",quizResult:"Nova's picks for you",quizAgain:"Retake quiz",because:"Why this one?",vote:"Vote",voted:"Your vote is saved.",votes:"votes",leadDone:"Request saved; on a real site we would contact you now.",newsDone:"You are subscribed to the newsletter.",adminProducts:"Products",adminOrders:"Orders",adminLeads:"Website requests",adminQuestions:"Questions",adminBlog:"Add blog post",adminSettings:"Settings",save:"Save",price:"Price",stock:"Stock",title:"Title",body:"Body",none:"Nothing here.",answerBtn:"Save answer",settingsSaved:"Settings saved.",chatHello:"Hi! I'm Nova's automatic guide. Ask about shipping, warranty, returns, payment, discounts or choosing a product — e.g. “headphones under 3 million”."}};
+const FAQ=[
+["هزینه و زمان ارسال چقدر است؟","ارسال عادی ۷۹٬۰۰۰ تومان و ارسال فوری ۱۴۹٬۰۰۰ تومان است؛ سفارش‌های بالای ۲ میلیون تومان ارسال رایگان دارند. زمان تحویل بسته به شهر متفاوت است.","How much is shipping and how long does it take?","Standard shipping is 79,000 تومان and express is 149,000 تومان; orders over 2,000,000 تومان ship free. Delivery time depends on your city."],
+["گارانتی و مهلت تست چطور است؟","همه محصولات گارانتی نوا دارند (مدت آن روی صفحه هر محصول نوشته شده) و ۷ روز مهلت تست دارید.","What about warranty and the trial period?","Every product carries a Nova warranty (duration shown on each product page) and a 7-day trial period."],
+["شرایط مرجوعی چیست؟","در مهلت تست ۷ روزه، اگر محصول سالم و بدون آسیب باشد می‌توانید آن را مرجوع کنید.","What is the return policy?","Within the 7-day trial, you can return a product if it is intact and undamaged."],
+["پرداخت چطور انجام می‌شود؟","در این نسخه نمایشی پرداخت شبیه‌سازی شده و پولی جابه‌جا نمی‌شود. در نسخه واقعی، پرداخت از درگاه رسمی بانکی انجام می‌شود.","How does payment work?","In this demo, payment is simulated and no money moves. On a real site, payment goes through an official bank gateway."],
+["کد تخفیف دارید؟","بله؛ با کد NOVA10 ده درصد تخفیف اضافه بگیرید.","Do you have a discount code?","Yes — use code NOVA10 for an extra 10% off."],
+["سفارشم را چطور پیگیری کنم؟","کد سفارش (مثل NOVA-123456) را در بخش «پیگیری سفارش» وارد کنید.","How do I track my order?","Enter your order code (like NOVA-123456) in the Track your order section."],
+["محصول‌ها و قیمت‌ها واقعی‌اند؟","این نسخه نمونه‌کار و نمایشی است؛ محصولات و قیمت‌ها نمونه‌اند و برای فروش واقعی باید اطلاعات واقعی جایگزین شود.","Are the products and prices real?","This is a portfolio demo; products and prices are samples and would be replaced with real data for actual sales."],
+["برای سفارش طراحی سایت چه کار کنم؟","فرم «سفارش طراحی سایت» در همین صفحه را پر کنید تا درخواستتان ثبت شود.","How do I order a website?","Fill in the Order a website form on this page to register your request."]];
+const POLL=[["mobile","موبایل و تبلت","Phones & tablets"],["audio","صوتی (هدفون و اسپیکر)","Audio (headphones & speakers)"],["pc","کامپیوتر و قطعات","Computers & parts"],["gaming","گیمینگ","Gaming"],["accessories","لوازم جانبی","Accessories"],["smart-home","خانه هوشمند","Smart home"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem("nova2_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("nova2_"+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("lang","fa"),theme=store.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+let settings=Object.assign({},SETTINGS,store.get("settings",{}));
+let products=store.get("products",null)||JSON.parse(JSON.stringify(PRODUCTS));
+let posts=store.get("posts",null)||JSON.parse(JSON.stringify(POSTS));
+let cart=store.get("cart",{}),favs=store.get("favs",[]),compare=store.get("compare",[]);
+let reviews=store.get("reviews",[]),questions=store.get("questions",[]),orders=store.get("orders",[]),leads=store.get("leads",[]);
+let users=store.get("users",{}),session=store.get("session",null),pollVote=store.get("pollVote",null),pollCounts=store.get("pollCounts",{mobile:0,audio:0,pc:0,gaming:0,accessories:0,"smart-home":0});
+let catFilter="all",couponApplied=false,shipMethod="standard",favOnly=false;
+const t=()=>I[lang],fa=()=>lang==="fa";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Number(n||0).toLocaleString(fa()?"fa-IR":"en-US");
+const money=n=>num(n)+" "+t().toman;
+const pname=p=>fa()?p.name:(p.nameEn||p.name),pdesc=p=>fa()?p.description:(p.descriptionEn||p.description),pspecs=p=>fa()?p.specs:(p.specsEn||p.specs);
+const pcat=p=>fa()?p.category:(CATS[p.category]||p.category),pbadge=p=>p.badge?(fa()?p.badge:(BADGES[p.badge]||p.badge)):null;
+const pwarranty=p=>{if(fa())return p.warranty;const m={"گارانتی ۱۲ ماهه نوا":"12-month Nova warranty","گارانتی ۱۸ ماهه نوا":"18-month Nova warranty","گارانتی ۲۴ ماهه نوا":"24-month Nova warranty","گارانتی ۳۶ ماهه نوا":"36-month Nova warranty","ضمانت اصالت کالا":"Authenticity guarantee"};return m[p.warranty]||p.warranty};
+const byId=id=>products.find(p=>p.id===Number(id));
+const ICONS={smartphone:'<rect x="30" y="8" width="40" height="84" rx="8"/><line x1="44" y1="82" x2="56" y2="82"/>',tablet:'<rect x="18" y="14" width="64" height="72" rx="8"/><line x1="44" y1="76" x2="56" y2="76"/>',laptop:'<rect x="20" y="24" width="60" height="42" rx="4"/><path d="M12 76h76l-6-10H18z"/>',headphones:'<path d="M22 70V48a28 28 0 0 1 56 0v22"/><rect x="14" y="62" width="16" height="26" rx="6"/><rect x="70" y="62" width="16" height="26" rx="6"/>',earbuds:'<circle cx="34" cy="38" r="14"/><path d="M34 52v30"/><circle cx="66" cy="38" r="14"/><path d="M66 52v30"/>',speaker:'<rect x="28" y="14" width="44" height="72" rx="10"/><circle cx="50" cy="58" r="14"/><circle cx="50" cy="30" r="5"/>',smartwatch:'<rect x="30" y="28" width="40" height="44" rx="12"/><path d="M40 28l3-16h14l3 16M40 72l3 16h14l3-16"/>',band:'<rect x="34" y="30" width="32" height="40" rx="14"/><path d="M42 30l2-18h12l2 18M42 70l2 18h12l2-18"/>',mouse:'<rect x="32" y="14" width="36" height="72" rx="18"/><line x1="50" y1="26" x2="50" y2="42"/>',keyboard:'<rect x="8" y="30" width="84" height="40" rx="8"/><path d="M18 44h8M32 44h8M46 44h8M60 44h8M74 44h8M26 58h48"/>',controller:'<path d="M26 34h48a18 18 0 0 1 16 26l-4 12a10 10 0 0 1-16 4l-8-8H38l-8 8a10 10 0 0 1-16-4l-4-12a18 18 0 0 1 16-26z"/><path d="M32 50h12M38 44v12"/><circle cx="66" cy="48" r="3"/><circle cx="74" cy="56" r="3"/>',ssd:'<rect x="16" y="34" width="68" height="32" rx="6"/><path d="M26 34V22h10v12M42 34V22h10v12M58 34V22h10v12"/><circle cx="72" cy="50" r="4"/>',charger:'<rect x="32" y="36" width="36" height="40" rx="8"/><path d="M42 36V16M58 36V16M50 76v12"/><path d="M52 46l-8 12h7l-4 10 12-14h-7z"/>',cable:'<path d="M20 20c30 0 30 30 60 30"/><rect x="12" y="12" width="16" height="16" rx="4"/><rect x="72" y="42" width="16" height="16" rx="4"/><path d="M20 60c20 14 40 14 60 0"/>',powerbank:'<rect x="26" y="14" width="48" height="72" rx="10"/><rect x="38" y="26" width="24" height="12" rx="3"/><path d="M52 48l-9 14h8l-4 12 13-16h-8z"/>',mousepad:'<rect x="10" y="30" width="80" height="42" rx="10"/><ellipse cx="64" cy="51" rx="10" ry="13"/>',phonecase:'<rect x="30" y="10" width="40" height="80" rx="10"/><rect x="38" y="18" width="16" height="16" rx="5"/>',stand:'<path d="M18 72h64M26 72L58 28M58 28h16M26 72V52"/><rect x="34" y="18" width="44" height="30" rx="4" transform="rotate(-8 56 33)"/>',vr:'<path d="M12 38a8 8 0 0 1 8-8h60a8 8 0 0 1 8 8v18a12 12 0 0 1-12 12H62l-6-8H44l-6 8H24a12 12 0 0 1-12-12z"/><circle cx="34" cy="48" r="5"/><circle cx="66" cy="48" r="5"/>',drone:'<circle cx="22" cy="24" r="12"/><circle cx="78" cy="24" r="12"/><circle cx="22" cy="76" r="12"/><circle cx="78" cy="76" r="12"/><rect x="38" y="38" width="24" height="24" rx="6"/><circle cx="50" cy="50" r="5"/>',smarthub:'<circle cx="50" cy="56" r="26"/><path d="M34 34a22 22 0 0 1 32 0M26 24a34 34 0 0 1 48 0"/><circle cx="50" cy="56" r="5"/>',lamp:'<path d="M50 86V50"/><path d="M30 50h40l-8-26H38z"/><path d="M34 86h32"/>',camera:'<rect x="24" y="26" width="52" height="44" rx="12"/><circle cx="50" cy="48" r="13"/><circle cx="50" cy="48" r="5"/><path d="M50 70v14M36 88h28"/>'};
+const art=k=>'<div class="art" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[k]||ICONS.smartphone)+'</svg></div>';
+function stars(n){return '<span class="stars" aria-label="'+n+'/5">'+"★".repeat(n)+"☆".repeat(5-n)+"</span>"}
+function priceHtml(p){return '<div class="price">'+money(p.price)+(p.compareAt?'<span class="old">'+money(p.compareAt)+"</span>":"")+"</div>"}
+function card(p){const b=pbadge(p);return '<article class="card">'+art(p.imageKey)+(b?'<span class="badge">'+esc(b)+"</span>":"")+'<span class="cat">'+esc(pcat(p))+'</span><h3>'+esc(pname(p))+'</h3><p class="desc">'+esc(pdesc(p))+"</p>"+priceHtml(p)+'<div class="cat">'+(p.stock>0?t().inStock+" · "+t().stockLeft+": "+num(p.stock):t().outStock)+"</div>"+
+'<div class="row"><button class="btn small" data-add="'+p.id+'" '+(p.stock>0?"":"disabled")+">"+t().addCart+'</button><button class="btn ghost small" data-detail="'+p.id+'">'+t().details+"</button>"+
+'<button class="iconbtn" data-fav="'+p.id+'" aria-label="'+t().favAdd+'" aria-pressed="'+favs.includes(p.id)+'">'+(favs.includes(p.id)?"❤️":"🤍")+"</button>"+
+'<button class="iconbtn" data-cmp="'+p.id+'" aria-label="'+t().cmpAdd+'" aria-pressed="'+compare.includes(p.id)+'">⚖️</button></div></article>'}
+function applyLangTheme(){
+ document.documentElement.lang=lang;document.documentElement.dir=fa()?"rtl":"ltr";document.documentElement.dataset.theme=theme;
+ document.title=(fa()?settings.shopName:settings.shopNameEn)+" | "+(fa()?settings.tagline:settings.taglineEn);
+ document.documentElement.style.setProperty("--accent",settings.accent||"#0066ff");
+ $("#announce").textContent=fa()?settings.announcement:settings.announcementEn;
+ $("#shopname").textContent=fa()?settings.shopName:settings.shopNameEn;
+ $("#tagline").textContent=fa()?settings.tagline:settings.taglineEn;
+ $("#herotitle").textContent=fa()?settings.heroTitle:settings.heroTitleEn;
+ $("#herosub").textContent=fa()?settings.heroSubtitle:settings.heroSubtitleEn;
+ $("#heroshop").textContent=t().heroShop;$("#heroquiz").textContent=t().heroQuiz;
+ $("#langbtn").textContent=fa()?"EN":"فا";$("#themebtn").textContent=theme==="dark"?"☀️":"🌙";
+ $("#skiplink").textContent=fa()?"رفتن به فروشگاه":"Skip to shop";
+ $("#mainnav").innerHTML=[["#home",t().navHome],["#shop",t().navShop],["#quiz",t().navQuiz],["#blog",t().navBlog],["#reviews",t().navReviews],["#faq",t().navFaq],["#order-site",t().navOrder]].map(x=>'<a href="'+x[0]+'">'+x[1]+"</a>").join("");
+ $$("[data-i]").forEach(el=>{const k=el.dataset.i;if(t()[k])el.textContent=t()[k]});
+ $("#search").placeholder=t().searchPh;
+ $("#sort").innerHTML=[["feat",t().sortFeat],["cheap",t().sortCheap],["exp",t().sortExp],["name",t().sortName]].map(o=>'<option value="'+o[0]+'">'+o[1]+"</option>").join("");
+ $("#comparebtn").textContent="⚖️ "+t().compare+" ("+num(compare.length)+")";
+ $("#favbtn").textContent="❤️ "+t().favorites+" ("+num(favs.length)+")";
+ $("#chatfab").textContent=t().chatFab;$("#chatinput").placeholder=fa()?"سؤالت را بنویس…":"Type your question…";
+ $("#leadtype").innerHTML=(fa()?["فروشگاه اینترنتی","سایت شرکتی","سایت شخصی / نمونه‌کار","وبلاگ","سایر"]:["Online store","Company website","Personal / portfolio","Blog","Other"]).map(o=>"<option>"+o+"</option>").join("");
+ $("#footname").textContent=fa()?settings.shopName:settings.shopNameEn;
+ $("#foottag").textContent=fa()?settings.tagline:settings.taglineEn;
+ $("#footcontact").textContent=(fa()?"تلفن، ایمیل و شبکه‌های اجتماعی: ":"Phone, email and social media: ")+t().soon;
+ $("#newsinput").placeholder=fa()?"ایمیل یا شماره موبایل":"Email or mobile number";
+ renderAll();
+}
+function renderAll(){renderCats();renderShop();renderFeatured();renderQuiz();renderPoll();renderBlog();renderReviews();renderFaq();renderAdmin();updateCartCount();tickCountdown()}
+function renderCats(){const cats=["all",...new Set(products.map(p=>p.category))];
+ $("#catchips").innerHTML=cats.map(c=>'<button type="button" class="chip'+(catFilter===c?" on":"")+'" data-cat="'+esc(c)+'">'+(c==="all"?t().all:esc(fa()?c:(CATS[c]||c)))+"</button>").join("")}
+function visibleProducts(){let list=products.slice();const q=$("#search").value.trim().toLowerCase();
+ if(favOnly)list=list.filter(p=>favs.includes(p.id));
+ if(catFilter!=="all")list=list.filter(p=>p.category===catFilter);
+ if(q)list=list.filter(p=>(p.name+" "+p.nameEn+" "+p.category+" "+(CATS[p.category]||"")+" "+p.description+" "+p.descriptionEn).toLowerCase().includes(q));
+ const s=$("#sort").value;if(s==="cheap")list.sort((a,b)=>a.price-b.price);else if(s==="exp")list.sort((a,b)=>b.price-a.price);
+ else if(s==="name")list.sort((a,b)=>pname(a).localeCompare(pname(b)));else list.sort((a,b)=>(b.featured-a.featured)||(b.id-a.id));
+ return list}
+function renderShop(){const list=visibleProducts();$("#shopgrid").innerHTML=list.map(card).join("");$("#noresult").hidden=list.length>0;$("#noresult").textContent=t().noResult;
+ $("#comparebtn").textContent="⚖️ "+t().compare+" ("+num(compare.length)+")";$("#favbtn").textContent="❤️ "+t().favorites+" ("+num(favs.length)+")"}
+function renderFeatured(){$("#featuredgrid").innerHTML=products.filter(p=>p.featured).map(card).join("")}
+function renderBlog(){$("#bloggrid").innerHTML=posts.map(p=>'<article class="card">'+art(p.imageKey)+'<span class="cat">'+esc(t()[p.category==="compare"?"compareCat":p.category]||p.category)+" · "+num(p.readMinutes)+" "+t().minRead+(p.score?" · "+t().score+": "+num(p.score):"")+'</span><h3>'+esc(fa()?p.titleFa:p.titleEn)+'</h3><p class="desc">'+esc(fa()?p.excerptFa:p.excerptEn)+'</p><button class="btn ghost small" data-post="'+p.id+'">'+t().readMore+"</button></article>").join("")}
+function reviewCard(r){const p=byId(r.productId);return '<article class="card"><h3>'+esc(r.name)+"</h3>"+stars(r.rating)+'<p class="desc">'+esc(r.text)+"</p>"+(p?'<span class="cat">'+esc(pname(p))+"</span>":"")+"</article>"}
+function renderReviews(){const latest=reviews.slice(-6).reverse();
+ $("#reviewgrid").innerHTML=latest.length?latest.map(reviewCard).join(""):'<p class="sub">'+t().noReviews+"</p>"}
+function renderFaq(){$("#faqbox").innerHTML=FAQ.map(f=>"<details><summary>"+esc(fa()?f[0]:f[2])+"</summary><p>"+esc(fa()?f[1]:f[3])+"</p></details>").join("")}
+function renderPoll(){const total=Object.values(pollCounts).reduce((a,b)=>a+b,0);
+ $("#pollbox").innerHTML=POLL.map(o=>{const c=pollCounts[o[0]]||0,pct=total?Math.round(c/total*100):0;
+ return '<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span>'+esc(fa()?o[1]:o[2])+(pollVote===o[0]?" ✓":"")+'</span><span class="cat">'+num(c)+" "+t().votes+" · "+num(pct)+"٪</span></div>"+
+ '<div class="pollbar"><i style="width:'+pct+'%"></i></div>'+
+ (pollVote?"":'<button class="btn ghost small" data-vote="'+o[0]+'" style="margin-top:6px">'+t().vote+"</button>")+"</div>"}).join("")+
+ (pollVote?'<div class="msg ok">'+t().voted+"</div>":"")}
+const QUIZ=[
+{qFa:"گجت را بیشتر برای چه کاری می‌خواهی؟",qEn:"What will you mainly use the gadget for?",opts:[["mobile","موبایل و روزمره","Phone & everyday"],["audio","موسیقی و صدا","Music & audio"],["pc","کار و کامپیوتر","Work & computer"],["gaming","بازی","Gaming"],["smart","خانه و سلامت هوشمند","Smart home & health"]]},
+{qFa:"بودجه‌ات حدوداً چقدر است؟",qEn:"What is your approximate budget?",opts:[["b1","زیر ۲ میلیون تومان","Under 2M تومان"],["b2","۲ تا ۵ میلیون تومان","2–5M تومان"],["b3","۵ تا ۱۵ میلیون تومان","5–15M تومان"],["b4","بیش از ۱۵ میلیون تومان","Over 15M تومان"]]},
+{qFa:"مهم‌ترین اولویتت چیست؟",qEn:"What matters most to you?",opts:[["price","قیمت مناسب","Good price"],["quality","کیفیت و امکانات","Quality & features"],["battery","باتری و دوام","Battery & durability"],["portable","سبکی و قابل‌حمل بودن","Light & portable"]]},
+{qFa:"برای چه کسی می‌خری؟",qEn:"Who is it for?",opts:[["self","برای خودم","For myself"],["gift","هدیه","A gift"],["work","برای کار / دانشگاه","Work / university"],["family","برای خانواده","For family"]]}];
+let quizStep=-1,quizAns=[];
+function renderQuiz(){const box=$("#quizbox");
+ if(quizStep===-1){box.innerHTML='<p>'+(fa()?"به ۴ سؤال کوتاه جواب بده تا بهترین گزینه‌ها را با دلیل به تو پیشنهاد بدهیم.":"Answer 4 short questions and we will suggest the best options, with reasons.")+'</p><button class="btn" id="quizstart" type="button">'+t().quizStart+"</button>";return}
+ if(quizStep>=QUIZ.length){box.innerHTML=quizResults();return}
+ const q=QUIZ[quizStep];
+ box.innerHTML='<p class="cat">'+(fa()?"سؤال":"Question")+" "+num(quizStep+1)+" / "+num(QUIZ.length)+'</p><h3>'+esc(fa()?q.qFa:q.qEn)+'</h3><div class="row">'+
+ q.opts.map(o=>'<button type="button" class="chip'+(quizAns[quizStep]===o[0]?" on":"")+'" data-quiz="'+o[0]+'">'+esc(fa()?o[1]:o[2])+"</button>").join("")+'</div><div class="row" style="margin-top:16px">'+
+ (quizStep>0?'<button class="btn ghost" id="quizback" type="button">'+t().quizBack+"</button>":"")+
+ '<button class="btn" id="quiznext" type="button" '+(quizAns[quizStep]?"":"disabled")+">"+t().quizNext+"</button></div>"}
+function quizResults(){const use=quizAns[0],bud=quizAns[1],pri=quizAns[2];
+ const ranges={b1:[0,2000000],b2:[2000000,5000000],b3:[5000000,15000000],b4:[15000000,1e12]};
+ const useCats={mobile:["موبایل و تبلت","لوازم جانبی","ساعت و پوشیدنی"],audio:["صوتی"],pc:["کامپیوتر و گیمینگ","لوازم جانبی"],gaming:["کامپیوتر و گیمینگ","گجت‌های هوشمند","لوازم جانبی"],smart:["خانه هوشمند","ساعت و پوشیدنی","گجت‌های هوشمند"]};
+ const [lo,hi]=ranges[bud]||[0,1e12];
+ let scored=products.map(p=>{let s=0;const why=[];
+  if((useCats[use]||[]).includes(p.category)){s+=4;why.push(fa()?"با کاربرد انتخابی تو جور است":"Matches your chosen use")}
+  if(p.price>=lo&&p.price<=hi){s+=4;why.push(fa()?"داخل بودجه‌ات است":"Within your budget")}else if(p.price<lo){s+=1;why.push(fa()?"ارزان‌تر از سقف بودجه‌ات است":"Below your budget ceiling")}
+  if(p.featured){s+=1;why.push(fa()?"از محصولات ویژه نواست":"A Nova featured pick")}
+  if(p.compareAt){s+=1;why.push(fa()?"الان تخفیف دارد":"Currently discounted")}
+  if(pri==="price"&&p.price<=2000000){s+=2;why.push(fa()?"قیمت مناسبی دارد":"Good value for money")}
+  if(pri==="battery"&&/باتری|ساعت|روز/.test(p.specs)){s+=2;why.push(fa()?"باتری خوبی دارد":"Strong battery life")}
+  if(pri==="portable"&&["earbuds","band","cable","charger","phonecase"].includes(p.imageKey)){s+=2;why.push(fa()?"سبک و قابل‌حمل است":"Light and portable")}
+  if(pri==="quality"&&p.featured)s+=1;
+  return{p,s,why}}).sort((a,b)=>b.s-a.s).slice(0,3);
+ return "<h3>"+t().quizResult+'</h3><div class="grid">'+scored.map(x=>'<div>'+card(x.p)+'<div class="msg"><b>'+t().because+"</b> "+esc(x.why.join(fa()?"؛ ":", "))+"</div></div>").join("")+
+ '</div><button class="btn ghost" id="quizagain" type="button" style="margin-top:14px">'+t().quizAgain+"</button>"}
+function tickCountdown(){const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7||7));end.setHours(23,59,59,999);
+ let d=Math.max(0,end-Date.now());const days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+ $("#countdown").innerHTML="<span>⏳ "+t().saleEnds+"</span>"+[[days,t().days],[h,t().hours],[m,t().mins],[s,t().secs]].map(x=>'<span class="box"><b>'+num(x[0])+"</b>"+x[1]+"</span>").join("")}
+setInterval(tickCountdown,1000);
+function openModal(html){$("#modalbody").innerHTML=html;$("#modal").classList.add("open");const f=$("#modalbody button,#modalbody input,#modalbody textarea,#modalbody select");if(f)f.focus()}
+function closeModal(){$("#modal").classList.remove("open")}
+function specTable(p){return "<table>"+pspecs(p).split("\n").map(l=>{const i=l.indexOf(":");return i>0?"<tr><th>"+esc(l.slice(0,i))+"</th><td>"+esc(l.slice(i+1).trim())+"</td></tr>":"<tr><td colspan=2>"+esc(l)+"</td></tr>"}).join("")+"</table>"}
+function openProduct(id){const p=byId(id);if(!p)return;const b=pbadge(p);
+ const pr=reviews.filter(r=>r.productId===p.id),pq=questions.filter(q=>q.productId===p.id);
+ openModal(art(p.imageKey)+(b?'<span class="badge">'+esc(b)+"</span>":"")+'<div class="cat">'+esc(pcat(p))+"</div><h2>"+esc(pname(p))+"</h2><p>"+esc(pdesc(p))+"</p>"+priceHtml(p)+
+ '<p>'+t().warranty+": <b>"+esc(pwarranty(p))+"</b> · "+(p.stock>0?t().inStock+" ("+t().stockLeft+": "+num(p.stock)+")":t().outStock)+"</p>"+
+ '<div class="row"><span>'+t().quantity+':</span><span class="qty"><button type="button" id="qminus" aria-label="-">−</button><b id="qval">1</b><button type="button" id="qplus" aria-label="+">+</button></span>'+
+ '<button class="btn" id="qadd" type="button" '+(p.stock>0?"":"disabled")+">"+t().addCart+'</button>'+
+ '<button class="btn ghost" data-fav="'+p.id+'" type="button">'+(favs.includes(p.id)?"❤️ "+t().favRemove:"🤍 "+t().favAdd)+"</button>"+
+ '<button class="btn ghost" data-cmp="'+p.id+'" type="button">⚖️ '+(compare.includes(p.id)?t().cmpRemove:t().cmpAdd)+"</button></div>"+
+ "<h3>"+t().specs+"</h3>"+specTable(p)+
+ "<h3>"+t().prodReviews+"</h3>"+(pr.length?pr.map(r=>"<div class='msg'><b>"+esc(r.name)+"</b> "+stars(r.rating)+"<br>"+esc(r.text)+"</div>").join(""):'<p class="sub">'+t().noReviews+"</p>")+
+ "<h4>"+t().writeReview+'</h4><form id="reviewform"><div class="f"><label>'+t().name+'</label><input name="name" required></div>'+
+ '<div class="f"><label>'+t().rating+'</label><select name="rating">'+[5,4,3,2,1].map(n=>'<option value="'+n+'">'+"★".repeat(n)+"</option>").join("")+'</select></div>'+
+ '<div class="f"><label>'+t().yourReview+'</label><textarea name="text" required rows="2"></textarea></div><button class="btn small" type="submit">'+t().submit+'</button><div class="formmsg"></div></form>'+
+ "<h3>"+t().preQuestions+"</h3>"+(pq.length?pq.map(q=>"<div class='msg'><b>"+esc(q.name)+":</b> "+esc(q.text)+(q.answer?"<br><b>"+t().answer+":</b> "+esc(q.answer):'<br><span class="cat">'+t().waitingAnswer+"</span>")+"</div>").join(""):'<p class="sub">'+t().none+"</p>")+
+ "<h4>"+t().askQ+'</h4><form id="qform"><div class="f"><label>'+t().name+'</label><input name="name" required></div>'+
+ '<div class="f"><label>'+t().askQ+'</label><textarea name="text" required rows="2"></textarea></div><button class="btn small" type="submit">'+t().submit+'</button><div class="formmsg"></div></form>');
+ let qty=1;const qv=$("#qval");
+ $("#qminus").onclick=()=>{qty=Math.max(1,qty-1);qv.textContent=num(qty)};
+ $("#qplus").onclick=()=>{qty=Math.min(p.stock||1,qty+1);qv.textContent=num(qty)};
+ $("#qadd").onclick=()=>{addToCart(p.id,qty);closeModal();openCart()};
+ $("#reviewform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  reviews.push({productId:p.id,name:f.get("name"),rating:Number(f.get("rating")),text:f.get("text"),at:Date.now()});
+  store.set("reviews",reviews);renderReviews();openProduct(p.id)};
+ $("#qform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  questions.push({productId:p.id,name:f.get("name"),text:f.get("text"),answer:"",at:Date.now()});
+  store.set("questions",questions);renderAdmin();openProduct(p.id)}}
+function openPost(id){const p=posts.find(x=>x.id===Number(id));if(!p)return;
+ const rel=products.find(x=>x.imageKey===p.imageKey);
+ openModal(art(p.imageKey)+'<div class="cat">'+esc(t()[p.category==="compare"?"compareCat":p.category]||p.category)+" · "+num(p.readMinutes)+" "+t().minRead+"</div><h2>"+esc(fa()?p.titleFa:p.titleEn)+"</h2>"+
+ (p.score?'<div class="score">'+num(p.score)+'<span style="font-size:1rem"> / 100 · '+t().score+"</span></div>":"")+
+ (fa()?p.bodyFa:p.bodyEn).split("\n\n").map(x=>"<p>"+esc(x)+"</p>").join("")+
+ '<div class="proscons"><div class="msg ok"><b>✅ '+t().pros+"</b><br>"+esc(fa()?p.prosFa:p.prosEn).replace(/\n/g,"<br>")+'</div><div class="msg err"><b>⚠️ '+t().cons+"</b><br>"+esc(fa()?p.consFa:p.consEn).replace(/\n/g,"<br>")+"</div></div>"+
+ (rel?'<div style="max-width:320px;margin-top:14px">'+card(rel)+"</div>":""))}
+function openCompare(){const list=compare.map(byId).filter(Boolean);
+ if(!list.length){openModal("<h2>"+t().compareTitle+"</h2><p>"+t().compareEmpty+"</p>");return}
+ const rows=[[t().price,p=>money(p.price)],[fa()?"دسته":"Category",p=>esc(pcat(p))],[t().warranty,p=>esc(pwarranty(p))],[t().stock,p=>num(p.stock)],[t().specs,p=>esc(pspecs(p)).replace(/\n/g,"<br>")]];
+ openModal("<h2>"+t().compareTitle+'</h2><div style="overflow:auto"><table><tr><th></th>'+list.map(p=>"<th>"+art(p.imageKey)+esc(pname(p))+"</th>").join("")+"</tr>"+
+ rows.map(r=>"<tr><th>"+r[0]+"</th>"+list.map(p=>"<td>"+r[1](p)+"</td>").join("")+"</tr>").join("")+
+ "<tr><th></th>"+list.map(p=>'<td><button class="btn small" data-add="'+p.id+'">'+t().addCart+'</button> <button class="btn ghost small" data-cmp="'+p.id+'">'+t().remove+"</button></td>").join("")+"</tr></table></div>")}
+function openFavs(){const list=favs.map(byId).filter(Boolean);
+ openModal("<h2>"+t().favTitle+"</h2>"+(list.length?'<div class="grid">'+list.map(card).join("")+"</div>":"<p>"+t().favEmpty+"</p>"))}
+function openAccount(){const u=session?users[session]:null;
+ if(!u){openModal("<h2>"+t().account+'</h2><p class="sub">'+t().authNote+'</p><form id="authform">'+
+  '<div class="f"><label>'+t().yourName+'</label><input name="name"></div>'+
+  '<div class="f"><label>'+t().mobile+'</label><input name="mobile" required inputmode="tel"></div>'+
+  '<div class="f"><label>'+t().password+'</label><input name="password" type="password" required></div>'+
+  '<div class="row"><button class="btn" type="submit" name="mode" value="login">'+t().login+'</button><button class="btn ghost" type="submit" name="mode" value="register">'+t().register+'</button></div><div id="authmsg"></div></form>');
+  $("#authform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),mode=e.submitter.value;
+   const mob=String(f.get("mobile")).trim(),pass=String(f.get("password"));
+   if(mode==="register"){if(users[mob]){$("#authmsg").innerHTML='<div class="msg err">'+t().exists+"</div>";return}
+    users[mob]={name:String(f.get("name")||mob),password:pass,addresses:[]};store.set("users",users)}
+   else if(!users[mob]||users[mob].password!==pass){$("#authmsg").innerHTML='<div class="msg err">'+t().wrongPass+"</div>";return}
+   session=mob;store.set("session",session);openAccount()};return}
+ const myOrders=orders.filter(o=>o.mobile===session);
+ openModal("<h2>"+t().account+"</h2><p>"+t().welcome+"، <b>"+esc(u.name)+"</b> ("+esc(session)+')</p>'+
+  "<h3>"+t().profile+"</h3><p>"+esc(u.name)+" · "+esc(session)+"</p>"+
+  "<h3>"+t().addresses+"</h3>"+(u.addresses.length?u.addresses.map(a=>'<div class="msg">'+esc(a)+"</div>").join(""):'<p class="sub">'+t().none+"</p>")+
+  '<form id="addrform"><div class="f"><label>'+t().addAddress+'</label><input name="address" required></div><button class="btn small" type="submit">'+t().submit+"</button></form>"+
+  "<h3>"+t().myOrders+"</h3>"+(myOrders.length?myOrders.map(o=>'<div class="msg"><b>'+esc(o.code)+"</b> · "+money(o.total)+" · "+esc(o.status)+"</div>").join(""):'<p class="sub">'+t().none+"</p>")+
+  "<h3>"+t().favTitle+"</h3>"+(favs.length?'<div class="grid">'+favs.map(byId).filter(Boolean).map(card).join("")+"</div>":'<p class="sub">'+t().favEmpty+"</p>")+
+  '<button class="btn ghost" id="logout" type="button" style="margin-top:14px">'+t().logout+"</button>");
+ $("#addrform").onsubmit=e=>{e.preventDefault();u.addresses.push(new FormData(e.target).get("address"));users[session]=u;store.set("users",users);openAccount()};
+ $("#logout").onclick=()=>{session=null;store.set("session",null);closeModal()}}
+function updateCartCount(){$("#cartcount").textContent=num(Object.values(cart).reduce((a,b)=>a+b,0))}
+function addToCart(id,qty){cart[id]=(cart[id]||0)+(qty||1);store.set("cart",cart);updateCartCount()}
+function cartTotals(){let sub=0;for(const[id,q]of Object.entries(cart)){const p=byId(id);if(p)sub+=p.price*q}
+ const disc=couponApplied?Math.round(sub*settings.couponPercent/100):0;
+ const ship=sub===0?0:(sub-disc>=settings.freeShippingThreshold&&shipMethod==="standard"?0:(shipMethod==="express"?settings.expressFee:settings.shippingFee));
+ return{sub,disc,ship,total:sub-disc+ship}}
+function openCart(){$("#cartdrawer").classList.add("open");renderCart()}
+function closeCart(){$("#cartdrawer").classList.remove("open")}
+function renderCart(){const ids=Object.keys(cart);const box=$("#cartbody");
+ if(!ids.length){box.innerHTML='<p class="sub">'+t().emptyCart+"</p>";return}
+ const tt=cartTotals();
+ box.innerHTML=ids.map(id=>{const p=byId(id);if(!p)return"";return '<div class="msg"><b>'+esc(pname(p))+"</b><br>"+money(p.price)+
+  ' <span class="qty"><button type="button" data-dec="'+id+'">−</button><b>'+num(cart[id])+'</b><button type="button" data-inc="'+id+'">+</button></span> '+
+  '<button class="btn ghost small" data-del="'+id+'" type="button">'+t().remove+"</button></div>"}).join("")+
+ '<form id="couponform"><div class="row"><input id="couponinput" placeholder="'+t().coupon+'" style="flex:1"><button class="btn ghost small" type="submit">'+t().apply+'</button></div><div id="couponmsg"></div></form>'+
+ '<div class="f" style="margin-top:12px"><label>'+t().shipping+'</label><select id="shipselect">'+
+ '<option value="standard"'+(shipMethod==="standard"?" selected":"")+">"+t().standard+" — "+(tt.sub-tt.disc>=settings.freeShippingThreshold?t().freeShip:money(settings.shippingFee))+"</option>"+
+ '<option value="express"'+(shipMethod==="express"?" selected":"")+">"+t().express+" — "+money(settings.expressFee)+"</option></select></div>"+
+ "<table><tr><td>"+t().subtotal+"</td><td>"+money(tt.sub)+"</td></tr>"+
+ (tt.disc?"<tr><td>"+t().discount+" ("+settings.couponCode+")</td><td>−"+money(tt.disc)+"</td></tr>":"")+
+ "<tr><td>"+t().shipping+"</td><td>"+(tt.ship?money(tt.ship):t().freeShip)+"</td></tr>"+
+ "<tr><th>"+t().total+"</th><th>"+money(tt.total)+"</th></tr></table>"+
+ '<button class="btn" id="gocheckout" type="button" style="margin-top:14px;width:100%">'+t().checkout+"</button>";
+ $("#couponform").onsubmit=e=>{e.preventDefault();
+  if($("#couponinput").value.trim().toUpperCase()===settings.couponCode){couponApplied=true;renderCart();$("#couponmsg").innerHTML='<div class="msg ok">'+t().couponOk+"</div>"}
+  else $("#couponmsg").innerHTML='<div class="msg err">'+t().couponBad+"</div>"};
+ $("#shipselect").onchange=e=>{shipMethod=e.target.value;renderCart()};
+ $("#gocheckout").onclick=openCheckout}
+function openCheckout(){closeCart();const tt=cartTotals();const u=session?users[session]:null;
+ openModal("<h2>"+t().checkoutTitle+'</h2><div class="msg">⚠️ '+t().payNote+'</div><form id="checkoutform">'+
+ '<div class="f"><label>'+t().fullName+'</label><input name="name" required value="'+esc(u?u.name:"")+'"></div>'+
+ '<div class="f"><label>'+t().mobile+'</label><input name="mobile" required value="'+esc(session||"")+'"></div>'+
+ '<div class="f"><label>'+t().address+'</label><textarea name="address" required rows="2">'+esc(u&&u.addresses[0]?u.addresses[0]:"")+"</textarea></div>"+
+ "<table><tr><td>"+t().subtotal+"</td><td>"+money(tt.sub)+"</td></tr>"+
+ (tt.disc?"<tr><td>"+t().discount+"</td><td>−"+money(tt.disc)+"</td></tr>":"")+
+ "<tr><td>"+t().shipping+" ("+(shipMethod==="express"?t().express:t().standard)+")</td><td>"+(tt.ship?money(tt.ship):t().freeShip)+"</td></tr>"+
+ "<tr><th>"+t().total+"</th><th>"+money(tt.total)+"</th></tr></table>"+
+ "<h3>"+t().payDemo+'</h3><div class="row"><button class="btn" type="submit" name="result" value="success">✅ '+t().paySuccess+'</button>'+
+ '<button class="btn ghost" type="submit" name="result" value="fail">❌ '+t().payFail+'</button>'+
+ '<button class="btn ghost" type="submit" name="result" value="cancel">'+t().payCancel+"</button></div></form>");
+ $("#checkoutform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),result=e.submitter.value;
+  if(result==="fail"){openModal("<h2>"+t().payFail+'</h2><div class="msg err">'+t().orderFailed+'</div><button class="btn" onclick="openCart()" type="button">'+t().cart+"</button>");return}
+  if(result==="cancel"){openModal("<h2>"+t().payCancel+'</h2><div class="msg">'+t().orderCancelled+"</div>");return}
+  const code="NOVA-"+Math.floor(100000+Math.random()*900000);
+  const order={code,name:f.get("name"),mobile:String(f.get("mobile")).trim(),address:f.get("address"),items:Object.assign({},cart),total:tt.total,status:t().statusPaid,at:Date.now()};
+  orders.push(order);store.set("orders",orders);
+  for(const[id,q]of Object.entries(cart)){const p=byId(id);if(p)p.stock=Math.max(0,p.stock-q)}
+  store.set("products",products);cart={};couponApplied=false;store.set("cart",cart);updateCartCount();renderShop();renderFeatured();renderAdmin();
+  openModal("<h2>🎉 "+t().orderDone+'</h2><div class="msg ok">'+t().orderCode+": <b>"+code+"</b><br>"+t().total+": "+money(order.total)+"<br>"+esc(order.status)+"</div>")}}
+function renderAdmin(){const box=$("#adminbox");if(!box)return;
+ box.innerHTML='<div class="row">'+["products","orders","leads","questions","blog","settings"].map((k,i)=>'<button type="button" class="chip'+(i===0?" on":"")+'" data-admintab="'+k+'">'+t()["admin"+k[0].toUpperCase()+k.slice(1)]+"</button>").join("")+'</div><div id="adminbody" style="margin-top:14px"></div>';
+ renderAdminTab("products")}
+function renderAdminTab(tab){const box=$("#adminbody");if(!box)return;
+ $$("[data-admintab]").forEach(b=>b.classList.toggle("on",b.dataset.admintab===tab));
+ if(tab==="products"){box.innerHTML='<div style="overflow:auto"><table><tr><th>'+t().name+"</th><th>"+t().price+"</th><th>"+t().stock+"</th><th></th></tr>"+
+  products.map(p=>"<tr><td>"+esc(p.name)+'</td><td><input type="number" min="0" value="'+p.price+'" data-aprice="'+p.id+'" style="width:130px"></td><td><input type="number" min="0" value="'+p.stock+'" data-astock="'+p.id+'" style="width:80px"></td><td><button class="btn small" data-asave="'+p.id+'" type="button">'+t().save+"</button></td></tr>").join("")+"</table></div>"}
+ else if(tab==="orders"){box.innerHTML=orders.length?orders.map(o=>'<div class="msg"><b>'+esc(o.code)+"</b> · "+esc(o.name)+" · "+esc(o.mobile)+"<br>"+money(o.total)+" · "+esc(o.status)+"<br>"+Object.entries(o.items).map(([id,q])=>{const p=byId(id);return p?esc(p.name)+" × "+num(q):id}).join("، ")+"</div>").join(""):'<p class="sub">'+t().none+"</p>"}
+ else if(tab==="leads"){box.innerHTML=leads.length?leads.map(l=>'<div class="msg"><b>'+esc(l.name)+"</b> · "+esc(l.contact)+"<br>"+esc(l.type)+"<br>"+esc(l.msg)+"</div>").join(""):'<p class="sub">'+t().none+"</p>"}
+ else if(tab==="questions"){box.innerHTML=questions.length?questions.map((q,i)=>{const p=byId(q.productId);return '<div class="msg"><b>'+esc(q.name)+"</b>"+(p?" · "+esc(p.name):"")+"<br>"+esc(q.text)+(q.answer?"<br><b>"+t().answer+":</b> "+esc(q.answer):'<form data-answerform="'+i+'"><div class="row" style="margin-top:8px"><input name="answer" required style="flex:1" placeholder="'+t().answer+'"><button class="btn small" type="submit">'+t().answerBtn+"</button></div></form>")+"</div>"}).join(""):'<p class="sub">'+t().none+"</p>";
+  $$("[data-answerform]").forEach(f=>f.onsubmit=e=>{e.preventDefault();questions[Number(f.dataset.answerform)].answer=new FormData(f).get("answer");store.set("questions",questions);renderAdminTab("questions")})}
+ else if(tab==="blog"){box.innerHTML='<form id="blogform"><div class="f"><label>'+t().title+' (فا)</label><input name="titleFa" required></div>'+
+  '<div class="f"><label>'+t().title+' (EN)</label><input name="titleEn"></div>'+
+  '<div class="f"><label>'+t().body+' (فا)</label><textarea name="bodyFa" rows="4" required></textarea></div>'+
+  '<div class="f"><label>'+t().body+' (EN)</label><textarea name="bodyEn" rows="4"></textarea></div>'+
+  '<button class="btn small" type="submit">'+t().submit+'</button><div id="blogmsg"></div></form>';
+  $("#blogform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+   posts.unshift({id:Date.now(),imageKey:"smartphone",category:"guide",score:0,readMinutes:3,titleFa:f.get("titleFa"),titleEn:f.get("titleEn")||f.get("titleFa"),excerptFa:String(f.get("bodyFa")).slice(0,120),excerptEn:String(f.get("bodyEn")||f.get("bodyFa")).slice(0,120),bodyFa:f.get("bodyFa"),bodyEn:f.get("bodyEn")||f.get("bodyFa"),prosFa:"—",prosEn:"—",consFa:"—",consEn:"—"});
+   store.set("posts",posts);renderBlog();$("#blogmsg").innerHTML='<div class="msg ok">'+t().savedLocal+"</div>"}}
+ else if(tab==="settings"){box.innerHTML='<form id="settingsform">'+
+  [["shopName",fa()?"نام فروشگاه":"Shop name"],["tagline",fa()?"شعار":"Tagline"],["announcement",fa()?"متن نوار بالا":"Announcement"],["heroTitle",fa()?"عنوان اصلی":"Hero title"],["heroSubtitle",fa()?"زیرعنوان اصلی":"Hero subtitle"],["couponCode",t().coupon],["couponPercent",fa()?"درصد تخفیف":"Coupon percent"],["freeShippingThreshold",fa()?"سقف ارسال رایگان":"Free shipping threshold"],["shippingFee",t().standard],["expressFee",t().express],["accent",fa()?"رنگ اصلی":"Accent color"]].map(([k,label])=>'<div class="f"><label>'+label+'</label><input name="'+k+'" value="'+esc(settings[k])+'"></div>').join("")+
+  '<button class="btn small" type="submit">'+t().save+'</button><div id="settingsmsg"></div></form>';
+  $("#settingsform").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+   for(const k of["shopName","tagline","announcement","heroTitle","heroSubtitle","couponCode","accent"])settings[k]=f.get(k);
+   for(const k of["couponPercent","freeShippingThreshold","shippingFee","expressFee"])settings[k]=Number(f.get(k))||settings[k];
+   store.set("settings",settings);applyLangTheme();renderAdminTab("settings");$("#settingsmsg").innerHTML='<div class="msg ok">'+t().settingsSaved+"</div>"}}}
+function chatReply(raw){const q=raw.toLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ const budgetMatch=q.match(/(\d+(?:\.\d+)?)\s*(میلیون|million|m\b)/);
+ const catKeys=[["هدفون","صوتی"],["headphone","صوتی"],["هندزفری","صوتی"],["earbud","صوتی"],["اسپیکر","صوتی"],["speaker","صوتی"],["گوشی","موبایل و تبلت"],["phone","موبایل و تبلت"],["موبایل","موبایل و تبلت"],["لپ‌تاپ","کامپیوتر و گیمینگ"],["لپتاپ","کامپیوتر و گیمینگ"],["laptop","کامپیوتر و گیمینگ"],["ماوس","کامپیوتر و گیمینگ"],["mouse","کامپیوتر و گیمینگ"],["کیبورد","کامپیوتر و گیمینگ"],["keyboard","کامپیوتر و گیمینگ"],["گیمینگ","کامپیوتر و گیمینگ"],["gaming","کامپیوتر و گیمینگ"],["ساعت","ساعت و پوشیدنی"],["watch","ساعت و پوشیدنی"],["خانه هوشمند","خانه هوشمند"],["smart home","خانه هوشمند"]];
+ const catHit=catKeys.find(([w])=>q.includes(w));
+ if(catHit||budgetMatch){let list=products.slice();
+  if(catHit){const kw=catHit[0];if(["هدفون","headphone"].includes(kw))list=list.filter(p=>["headphones","earbuds"].includes(p.imageKey));else if(["هندزفری","earbud"].includes(kw))list=list.filter(p=>p.imageKey==="earbuds");else if(["اسپیکر","speaker"].includes(kw))list=list.filter(p=>p.imageKey==="speaker");else list=list.filter(p=>p.category===catHit[1])}
+  if(budgetMatch)list=list.filter(p=>p.price<=parseFloat(budgetMatch[1])*1000000);
+  list.sort((a,b)=>a.price-b.price);list=list.slice(0,3);
+  if(list.length)return (fa()?"این گزینه‌ها را پیشنهاد می‌کنم:\n":"I suggest these options:\n")+list.map(p=>"• "+pname(p)+" — "+money(p.price)).join("\n")+(fa()?"\nبرای جزئیات، روی محصول در فروشگاه بزن.":"\nTap a product in the shop for details.");
+  return fa()?"با این بودجه و دسته چیزی پیدا نکردم؛ بودجه را کمی بیشتر کن یا دسته دیگری بگو.":"I found nothing in that category and budget; try a slightly higher budget or another category."}
+ if(has("ارسال","shipping","delivery"))return fa()?"ارسال عادی ۷۹٬۰۰۰ تومان و فوری ۱۴۹٬۰۰۰ تومان است؛ سفارش بالای ۲ میلیون تومان ارسال رایگان دارد.":"Standard shipping is 79,000 تومان, express 149,000 تومان; orders over 2,000,000 تومان ship free.";
+ if(has("گارانتی","warranty"))return fa()?"همه محصولات گارانتی نوا و ۷ روز مهلت تست دارند؛ مدت گارانتی روی صفحه هر محصول نوشته شده.":"All products have a Nova warranty and a 7-day trial; the warranty duration is on each product page.";
+ if(has("مرجوع","بازگشت","return","refund"))return fa()?"در مهلت تست ۷ روزه، محصول سالم و بدون آسیب قابل مرجوع است.":"Within the 7-day trial, an intact, undamaged product can be returned.";
+ if(has("پرداخت","payment","pay"))return fa()?"این نسخه نمایشی است و پرداخت شبیه‌سازی می‌شود؛ پولی جابه‌جا نمی‌شود.":"This is a demo and payment is simulated; no money moves.";
+ if(has("تخفیف","discount","coupon","کد"))return fa()?"با کد NOVA10 ده درصد تخفیف اضافه می‌گیری؛ در سبد خرید اعمالش کن.":"Use code NOVA10 for an extra 10% off; apply it in the cart.";
+ if(has("پیگیری","track","سفارش"))return fa()?"کد سفارشت (مثل NOVA-123456) را در بخش «پیگیری سفارش» همین صفحه وارد کن.":"Enter your order code (like NOVA-123456) in the Track your order section on this page.";
+ if(has("سلام","hello","hi"))return t().chatHello;
+ return fa()?"می‌توانم درباره ارسال، گارانتی، مرجوعی، پرداخت، تخفیف و پیگیری سفارش جواب بدهم، یا محصول پیشنهاد کنم؛ مثلاً بگو «هدفون زیر ۳ میلیون».":"I can answer about shipping, warranty, returns, payment, discounts and order tracking, or suggest products — try “headphones under 3 million”."}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-add],[data-detail],[data-fav],[data-cmp],[data-post],[data-cat],[data-vote],[data-quiz],[data-admintab],[data-asave],[data-inc],[data-dec],[data-del],[data-close-cart],[data-close-modal]");if(!el)return;
+ if(el.dataset.add!==undefined){addToCart(Number(el.dataset.add),1);openCart()}
+ else if(el.dataset.detail!==undefined)openProduct(el.dataset.detail);
+ else if(el.dataset.fav!==undefined){const id=Number(el.dataset.fav);favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set("favs",favs);renderShop();renderFeatured();if($("#modal").classList.contains("open"))openFavs()}
+ else if(el.dataset.cmp!==undefined){const id=Number(el.dataset.cmp);
+  if(compare.includes(id))compare=compare.filter(x=>x!==id);else if(compare.length<3)compare=[...compare,id];
+  store.set("compare",compare);renderShop();renderFeatured();if($("#modal").classList.contains("open"))openCompare()}
+ else if(el.dataset.post!==undefined)openPost(el.dataset.post);
+ else if(el.dataset.cat!==undefined){catFilter=el.dataset.cat;favOnly=false;renderCats();renderShop()}
+ else if(el.dataset.vote!==undefined){pollVote=el.dataset.vote;pollCounts[pollVote]=(pollCounts[pollVote]||0)+1;store.set("pollVote",pollVote);store.set("pollCounts",pollCounts);renderPoll()}
+ else if(el.dataset.quiz!==undefined){quizAns[quizStep]=el.dataset.quiz;renderQuiz()}
+ else if(el.dataset.admintab!==undefined)renderAdminTab(el.dataset.admintab);
+ else if(el.dataset.asave!==undefined){const p=byId(el.dataset.asave);
+  p.price=Number(document.querySelector('[data-aprice="'+p.id+'"]').value)||p.price;
+  p.stock=Number(document.querySelector('[data-astock="'+p.id+'"]').value)||0;
+  store.set("products",products);renderShop();renderFeatured()}
+ else if(el.dataset.inc!==undefined){cart[el.dataset.inc]++;store.set("cart",cart);updateCartCount();renderCart()}
+ else if(el.dataset.dec!==undefined){cart[el.dataset.dec]--;if(cart[el.dataset.dec]<=0)delete cart[el.dataset.dec];store.set("cart",cart);updateCartCount();renderCart()}
+ else if(el.dataset.del!==undefined){delete cart[el.dataset.del];store.set("cart",cart);updateCartCount();renderCart()}
+ else if(el.hasAttribute("data-close-cart"))closeCart();
+ else if(el.hasAttribute("data-close-modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCart();$("#chatbox").classList.remove("open")}});
+$("#langbtn").onclick=()=>{lang=fa()?"en":"fa";store.set("lang",lang);applyLangTheme()};
+$("#themebtn").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyLangTheme()};
+$("#cartbtn").onclick=openCart;$("#accountbtn").onclick=openAccount;
+$("#comparebtn").onclick=openCompare;$("#favbtn").onclick=()=>{favOnly=!favOnly;renderShop();document.querySelector("#shop").scrollIntoView()};
+$("#search").addEventListener("input",renderShop);$("#sort").addEventListener("change",renderShop);
+document.addEventListener("click",e=>{if(e.target.id==="quizstart"){quizStep=0;quizAns=[];renderQuiz()}
+ if(e.target.id==="quiznext"){quizStep++;renderQuiz()}
+ if(e.target.id==="quizback"){quizStep--;renderQuiz()}
+ if(e.target.id==="quizagain"){quizStep=-1;quizAns=[];renderQuiz()}});
+$("#trackform").onsubmit=e=>{e.preventDefault();const code=$("#trackcode").value.trim().toUpperCase();
+ const o=orders.find(x=>x.code===code);
+ $("#trackresult").innerHTML=o?'<div class="msg ok"><b>'+esc(o.code)+"</b><br>"+esc(o.status)+"<br>"+t().total+": "+money(o.total)+"<br>"+Object.entries(o.items).map(([id,q])=>{const p=byId(id);return p?esc(pname(p))+" × "+num(q):id}).join("، ")+"</div>":'<div class="msg err">'+t().notFound+"</div>"};
+$("#leadform").onsubmit=e=>{e.preventDefault();leads.push({name:$("#leadname").value,contact:$("#leadcontact").value,type:$("#leadtype").value,msg:$("#leadmsg").value,at:Date.now()});
+ store.set("leads",leads);renderAdmin();$("#leadresult").innerHTML='<div class="msg ok">'+t().leadDone+"</div>";e.target.reset()};
+$("#newsform").onsubmit=e=>{e.preventDefault();const list=store.get("newsletter",[]);list.push($("#newsinput").value);store.set("newsletter",list);
+ $("#newsresult").innerHTML='<div class="msg ok">'+t().newsDone+"</div>";e.target.reset()};
+$("#chatfab").onclick=()=>{const box=$("#chatbox");box.classList.toggle("open");
+ if(box.classList.contains("open")&&!$("#chatlog").children.length)$("#chatlog").innerHTML='<div class="bubble">'+esc(t().chatHello)+"</div>"};
+$("#chatform").onsubmit=e=>{e.preventDefault();const v=$("#chatinput").value.trim();if(!v)return;
+ $("#chatlog").innerHTML+='<div class="bubble me">'+esc(v)+'</div><div class="bubble">'+esc(chatReply(v)).replace(/\n/g,"<br>")+"</div>";
+ $("#chatinput").value="";$("#chatlog").scrollTop=$("#chatlog").scrollHeight};
+applyLangTheme();
+</script>
+</body>
+</html>
